@@ -30,4 +30,46 @@ export const ProductGridSkeleton = ({ count = 6 }: { count?: number }) => (
   </>
 );
 
+/** Skeleton for collection/brand image cards */
+export const CollectionCardSkeleton = () => (
+  <div className="rounded-2xl overflow-hidden h-52 md:h-60 bg-muted/30">
+    <Skeleton className="w-full h-full" />
+  </div>
+);
+
+export const CollectionGridSkeleton = ({ count = 6 }: { count?: number }) => (
+  <>
+    {Array.from({ length: count }).map((_, i) => (
+      <CollectionCardSkeleton key={i} />
+    ))}
+  </>
+);
+
+/** Skeleton for brand cards */
+export const BrandCardSkeleton = () => (
+  <div className="rounded-2xl overflow-hidden h-48 bg-muted/30">
+    <Skeleton className="w-full h-full" />
+  </div>
+);
+
+export const BrandGridSkeleton = ({ count = 6 }: { count?: number }) => (
+  <>
+    {Array.from({ length: count }).map((_, i) => (
+      <BrandCardSkeleton key={i} />
+    ))}
+  </>
+);
+
+/** Skeleton for circular shape items */
+export const ShapeSkeleton = ({ count = 6 }: { count?: number }) => (
+  <>
+    {Array.from({ length: count }).map((_, i) => (
+      <div key={i} className="flex flex-col items-center gap-3 min-w-[100px] md:min-w-[130px]">
+        <Skeleton className="w-24 h-24 md:w-32 md:h-32 rounded-full" />
+        <Skeleton className="h-3 w-16" />
+      </div>
+    ))}
+  </>
+);
+
 export default ProductCardSkeleton;
