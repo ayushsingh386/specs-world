@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import { products } from "@/data/products";
+import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -17,6 +17,8 @@ const Products = () => {
   const [shape, setShape] = useState("all");
   const [sortBy, setSortBy] = useState("popular");
   const [showFilters, setShowFilters] = useState(false);
+
+  const { data: products = [], isLoading } = useProducts();
 
   const filtered = useMemo(() => {
     let result = [...products];
@@ -39,7 +41,7 @@ const Products = () => {
     }
 
     return result;
-  }, [search, category, gender, shape, sortBy]);
+  }, [products, search, category, gender, shape, sortBy]);
 
   const FilterChip = ({ label, value, current, onChange }: { label: string; value: string; current: string; onChange: (v: string) => void }) => (
     <button
