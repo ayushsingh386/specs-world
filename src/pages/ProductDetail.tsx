@@ -26,6 +26,11 @@ const ProductDetail = () => {
 
   const wishlisted = product ? isInWishlist(product.id) : false;
 
+  // Build gallery: main image + simulated angles using the same image
+  const galleryImages = product
+    ? [product.image, product.image, product.image, product.image]
+    : [];
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background">
