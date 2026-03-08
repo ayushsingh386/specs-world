@@ -5,6 +5,7 @@ import heroBg from "@/assets/hero-bg.jpg";
 import { categories } from "@/data/products";
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
+import { ProductGridSkeleton } from "@/components/ProductCardSkeleton";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -149,9 +150,13 @@ const Index = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {bestSellers.map((product, i) => (
-            <ProductCard key={product.id} product={product} index={i} />
-          ))}
+          {isLoading ? (
+            <ProductGridSkeleton count={3} />
+          ) : (
+            bestSellers.map((product, i) => (
+              <ProductCard key={product.id} product={product} index={i} />
+            ))
+          )}
         </div>
       </section>
 
@@ -200,9 +205,13 @@ const Index = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {newArrivals.map((product, i) => (
-            <ProductCard key={product.id} product={product} index={i} />
-          ))}
+          {isLoading ? (
+            <ProductGridSkeleton count={3} />
+          ) : (
+            newArrivals.map((product, i) => (
+              <ProductCard key={product.id} product={product} index={i} />
+            ))
+          )}
         </div>
       </section>
 
