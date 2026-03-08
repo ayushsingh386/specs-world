@@ -24,6 +24,10 @@ const Profile = lazy(() => import("./pages/Profile"));
 const HomeEyeTest = lazy(() => import("./pages/HomeEyeTest"));
 const StoreLocator = lazy(() => import("./pages/StoreLocator"));
 const OnlineEyeTest = lazy(() => import("./pages/OnlineEyeTest"));
+const Admin = lazy(() => import("./pages/Admin"));
+const AboutUs = lazy(() => import("./pages/AboutUs"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
+const FAQ = lazy(() => import("./pages/FAQ"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
