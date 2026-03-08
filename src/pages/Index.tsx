@@ -326,80 +326,92 @@ const Index = () => {
           </StaggerContainer>
         </section>
 
-        {/* EXCLUSIVELY AT VISIONX – with real images */}
-        <section className="py-12 container mx-auto px-4">
+        {/* EXCLUSIVELY AT VISIONX */}
+        <section ref={collectionsSection.ref} className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">
               Exclusively at VisionX
             </h2>
           </ScrollReveal>
 
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {collections.map((col) => (
-              <StaggerItem key={col.title}>
-                <Link to="/products">
-                  <motion.div
-                    whileHover={{ y: -4 }}
-                    className="rounded-2xl overflow-hidden h-52 md:h-60 relative cursor-pointer group"
-                  >
-                    <OptimizedImage
-                      src={col.image}
-                      alt={col.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      wrapperClassName="absolute inset-0"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
-                      <h3 className="font-display text-xl font-bold text-primary-foreground">{col.title}</h3>
-                      <p className="text-primary-foreground/70 text-sm">{col.subtitle}</p>
-                    </div>
-                    <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                      <ChevronRight className="w-5 h-5 text-primary-foreground" />
-                    </div>
-                  </motion.div>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {!collectionsSection.visible ? (
+              <CollectionGridSkeleton count={6} />
+            ) : (
+              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 col-span-full">
+                {collections.map((col) => (
+                  <StaggerItem key={col.title}>
+                    <Link to="/products">
+                      <motion.div
+                        whileHover={{ y: -4 }}
+                        className="rounded-2xl overflow-hidden h-52 md:h-60 relative cursor-pointer group"
+                      >
+                        <OptimizedImage
+                          src={col.image}
+                          alt={col.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          wrapperClassName="absolute inset-0"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
+                          <h3 className="font-display text-xl font-bold text-primary-foreground">{col.title}</h3>
+                          <p className="text-primary-foreground/70 text-sm">{col.subtitle}</p>
+                        </div>
+                        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                          <ChevronRight className="w-5 h-5 text-primary-foreground" />
+                        </div>
+                      </motion.div>
+                    </Link>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            )}
+          </div>
         </section>
 
-        {/* OUR BRANDS – with real images */}
-        <section className="py-12 container mx-auto px-4">
+        {/* OUR BRANDS */}
+        <section ref={brandsSection.ref} className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">Our Brands</h2>
           </ScrollReveal>
 
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {brands.map((brand) => (
-              <StaggerItem key={brand.name}>
-                <Link to="/products">
-                  <motion.div
-                    whileHover={{ y: -4, scale: 1.01 }}
-                    className="rounded-2xl overflow-hidden h-48 relative group"
-                  >
-                    <OptimizedImage
-                      src={brand.image}
-                      alt={brand.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      wrapperClassName="absolute inset-0"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6 z-10 flex items-end justify-between">
-                      <div>
-                        <h3 className="font-display text-lg font-bold text-primary-foreground uppercase tracking-wide">
-                          {brand.name}
-                        </h3>
-                        <p className="text-primary-foreground/70 text-sm">{brand.tagline}</p>
-                      </div>
-                      <span className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-foreground/20 text-primary-foreground text-xs font-medium backdrop-blur-sm group-hover:bg-primary-foreground/30 transition-colors">
-                        Shop <ChevronRight className="w-3 h-3" />
-                      </span>
-                    </div>
-                  </motion.div>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {!brandsSection.visible ? (
+              <BrandGridSkeleton count={6} />
+            ) : (
+              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 col-span-full">
+                {brands.map((brand) => (
+                  <StaggerItem key={brand.name}>
+                    <Link to="/products">
+                      <motion.div
+                        whileHover={{ y: -4, scale: 1.01 }}
+                        className="rounded-2xl overflow-hidden h-48 relative group"
+                      >
+                        <OptimizedImage
+                          src={brand.image}
+                          alt={brand.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          wrapperClassName="absolute inset-0"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 p-6 z-10 flex items-end justify-between">
+                          <div>
+                            <h3 className="font-display text-lg font-bold text-primary-foreground uppercase tracking-wide">
+                              {brand.name}
+                            </h3>
+                            <p className="text-primary-foreground/70 text-sm">{brand.tagline}</p>
+                          </div>
+                          <span className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-foreground/20 text-primary-foreground text-xs font-medium backdrop-blur-sm group-hover:bg-primary-foreground/30 transition-colors">
+                            Shop <ChevronRight className="w-3 h-3" />
+                          </span>
+                        </div>
+                      </motion.div>
+                    </Link>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            )}
+          </div>
         </section>
 
         {/* VIRTUAL TRY-ON PROMO */}
