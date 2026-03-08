@@ -168,9 +168,7 @@ const ProductDetail = () => {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <Suspense fallback={<div className="w-full h-full flex items-center justify-center"><div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin" /></div>}>
-                    <GlassesViewer3D color={product.colors[selectedColor] || "#1a1a2e"} />
-                  </Suspense>
+                  <GlassesViewer3D color={product.colors[selectedColor] || "#1a1a2e"} />
                 </motion.div>
               )}
             </AnimatePresence>
