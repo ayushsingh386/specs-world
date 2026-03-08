@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   Package, Calendar, BarChart3, Users, ShoppingBag, Eye, Truck, 
-  Search, ChevronDown, Check, X, Edit2, ExternalLink, RefreshCw
+  Search, ChevronDown, Check, X, Edit2, ExternalLink, RefreshCw,
+  Plus, Upload, Trash2, Image as ImageIcon
 } from "lucide-react";
 import { useAdmin } from "@/hooks/useAdmin";
 import { useAuth } from "@/contexts/AuthContext";
@@ -439,22 +440,226 @@ const BookingsTab = () => {
 };
 
 /* ── Products Management ── */
+const categoryOptions = ["computer", "sunglasses", "reading", "kids"];
+const genderOpts = ["men", "women", "unisex"];
+const shapeOpts = ["rectangular", "round", "cat-eye", "aviator", "wayfarer", "oval"];
+
+const emptyForm = {
+  name: "", brand: "", price: "", original_price: "", category: "computer",
+  gender: "unisex", frame_shape: "rectangular", description: "",
+  colors: "", lens_options: "", best_seller: false, is_new: false,
+};
+
 const ProductsTab = () => {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState({ ...emptyForm });
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  const fetchProducts = () => {
+    setLoading(true);
     supabase.from("products").select("*").order("created_at", { ascending: false }).then(({ data }) => {
       setProducts(data || []);
       setLoading(false);
     });
-  }, []);
+  };
+
+  useEffect(() => { fetchProducts(); }, []);
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleSubmit = async () => {
+    if (!form.name || !form.brand || !form.price) {
+      toast.error("Name, brand & price are required");
+      return;
+    }
+    setSubmitting(true);
+
+    let imageUrl: string | null = null;
+
+    // Upload image to storage
+    if (imageFile) {
+      const ext = imageFile.name.split(".").pop();
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const { error: uploadErr } = await supabase.storage
+        .from("product-images")
+        .upload(path, imageFile, { cacheControl: "3600", upsert: false });
+      if (uploadErr) {
+        toast.error("Image upload failed: " + uploadErr.message);
+        setSubmitting(false);
+        return;
+      }
+      const { data: urlData } = supabase.storage.from("product-images").getPublicUrl(path);
+      imageUrl = urlData.publicUrl;
+    }
+
+    const { error } = await supabase.from("products").insert({
+      name: form.name,
+      brand: form.brand,
+      price: Number(form.price),
+      original_price: form.original_price ? Number(form.original_price) : null,
+      category: form.category,
+      gender: form.gender,
+      frame_shape: form.frame_shape,
+      description: form.description || null,
+      colors: form.colors ? form.colors.split(",").map((c) => c.trim()) : [],
+      lens_options: form.lens_options ? form.lens_options.split(",").map((l) => l.trim()) : [],
+      best_seller: form.best_seller,
+      is_new: form.is_new,
+      image_url: imageUrl,
+    });
+
+    if (error) {
+      toast.error("Failed to add product: " + error.message);
+    } else {
+      toast.success("Product added!");
+      setForm({ ...emptyForm });
+      setImageFile(null);
+      setImagePreview(null);
+      setShowForm(false);
+      fetchProducts();
+    }
+    setSubmitting(false);
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("Delete this product?")) return;
+    const { error } = await supabase.from("products").delete().eq("id", id);
+    if (error) { toast.error("Delete failed"); return; }
+    toast.success("Product deleted");
+    fetchProducts();
+  };
+
+  const inputCls = "w-full px-3 py-2 rounded-lg border border-border bg-card text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30";
+  const labelCls = "text-xs font-medium text-muted-foreground block mb-1";
 
   if (loading) return <div className="text-center py-10 text-muted-foreground">Loading products...</div>;
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground">{products.length} products</p>
+      <div className="flex items-center justify-between">
+        <p className="text-sm text-muted-foreground">{products.length} products</p>
+        <div className="flex gap-2">
+          <Button variant="outline" size="sm" onClick={fetchProducts} className="rounded-xl">
+            <RefreshCw className="w-4 h-4" />
+          </Button>
+          <Button size="sm" className="rounded-xl gradient-bg text-primary-foreground border-0" onClick={() => setShowForm(!showForm)}>
+            <Plus className="w-4 h-4 mr-1" /> Add Product
+          </Button>
+        </div>
+      </div>
+
+      {/* ── Add Product Form ── */}
+      {showForm && (
+        <motion.div
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          className="glass-card rounded-2xl p-6 space-y-4"
+        >
+          <h3 className="font-display font-bold text-foreground text-lg">New Product</h3>
+
+          {/* Image upload */}
+          <div>
+            <label className={labelCls}>Product Image</label>
+            <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
+            <div
+              onClick={() => fileRef.current?.click()}
+              className="w-full h-40 rounded-xl border-2 border-dashed border-border hover:border-primary/50 flex flex-col items-center justify-center cursor-pointer transition-colors bg-muted/20 overflow-hidden"
+            >
+              {imagePreview ? (
+                <img src={imagePreview} alt="Preview" className="w-full h-full object-contain" />
+              ) : (
+                <>
+                  <Upload className="w-8 h-8 text-muted-foreground mb-2" />
+                  <p className="text-sm text-muted-foreground">Click to upload image</p>
+                  <p className="text-xs text-muted-foreground/60">JPG, PNG, WebP</p>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label className={labelCls}>Name *</label>
+              <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. Urban Edge Rectangle" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Brand *</label>
+              <input value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} placeholder="e.g. VisionX" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Price (₹) *</label>
+              <input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} placeholder="1499" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Original Price (₹)</label>
+              <input type="number" value={form.original_price} onChange={(e) => setForm({ ...form, original_price: e.target.value })} placeholder="2999" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Category</label>
+              <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputCls}>
+                {categoryOptions.map((c) => <option key={c} value={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Gender</label>
+              <select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })} className={inputCls}>
+                {genderOpts.map((g) => <option key={g} value={g}>{g.charAt(0).toUpperCase() + g.slice(1)}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Frame Shape</label>
+              <select value={form.frame_shape} onChange={(e) => setForm({ ...form, frame_shape: e.target.value })} className={inputCls}>
+                {shapeOpts.map((s) => <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Colors (comma-separated)</label>
+              <input value={form.colors} onChange={(e) => setForm({ ...form, colors: e.target.value })} placeholder="#1a1a2e, #4a3f35" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls}>Lens Options (comma-separated)</label>
+              <input value={form.lens_options} onChange={(e) => setForm({ ...form, lens_options: e.target.value })} placeholder="Anti-Glare, Blue Light" className={inputCls} />
+            </div>
+          </div>
+
+          <div>
+            <label className={labelCls}>Description</label>
+            <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={2} placeholder="Brief description..." className={inputCls} />
+          </div>
+
+          <div className="flex items-center gap-6">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked={form.best_seller} onChange={(e) => setForm({ ...form, best_seller: e.target.checked })} className="rounded border-border" />
+              <span className="text-sm text-foreground">Best Seller</span>
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked={form.is_new} onChange={(e) => setForm({ ...form, is_new: e.target.checked })} className="rounded border-border" />
+              <span className="text-sm text-foreground">New Arrival</span>
+            </label>
+          </div>
+
+          <div className="flex gap-2">
+            <Button className="rounded-xl gradient-bg text-primary-foreground border-0" onClick={handleSubmit} disabled={submitting}>
+              {submitting ? "Adding..." : "Add Product"}
+            </Button>
+            <Button variant="outline" className="rounded-xl" onClick={() => { setShowForm(false); setForm({ ...emptyForm }); setImageFile(null); setImagePreview(null); }}>
+              Cancel
+            </Button>
+          </div>
+        </motion.div>
+      )}
+
+      {/* ── Product Grid ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {products.map((p) => (
           <div key={p.id} className="glass-card rounded-2xl p-4">
@@ -463,7 +668,7 @@ const ProductsTab = () => {
                 {p.image_url ? (
                   <img src={p.image_url} alt="" className="w-full h-full object-contain" />
                 ) : (
-                  <ShoppingBag className="w-6 h-6 text-muted-foreground" />
+                  <ImageIcon className="w-6 h-6 text-muted-foreground" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
@@ -480,10 +685,21 @@ const ProductsTab = () => {
                   {p.is_new && <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">NEW</span>}
                 </div>
               </div>
+              <button onClick={() => handleDelete(p.id)} className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors" title="Delete product">
+                <Trash2 className="w-4 h-4" />
+              </button>
             </div>
           </div>
         ))}
       </div>
+
+      {products.length === 0 && (
+        <div className="text-center py-16 text-muted-foreground">
+          <ShoppingBag className="w-12 h-12 mx-auto mb-4 opacity-40" />
+          <p className="font-display font-semibold">No products yet</p>
+          <p className="text-sm mt-1">Add your first product above</p>
+        </div>
+      )}
     </div>
   );
 };
