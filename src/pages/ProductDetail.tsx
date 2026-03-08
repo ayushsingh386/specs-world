@@ -28,9 +28,11 @@ const ProductDetail = () => {
 
   const wishlisted = product ? isInWishlist(product.id) : false;
 
-  // Build gallery: main image + simulated angles using the same image
+  // Build gallery: use uploaded gallery images if available, fallback to main image
   const galleryImages = product
-    ? [product.image, product.image, product.image, product.image]
+    ? galleryData.length > 0
+      ? galleryData.map((img) => img.image_url)
+      : [product.image]
     : [];
 
   if (isLoading) {
