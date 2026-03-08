@@ -105,26 +105,72 @@ const ProductDetail = () => {
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {/* Product Image */}
+          {/* Product Image / 3D Viewer */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
+            className="space-y-3"
           >
-            <div className="glass-card rounded-3xl aspect-square flex items-center justify-center p-10 relative overflow-hidden">
-              <div className="absolute inset-0 opacity-30">
-                <div className="absolute top-0 left-0 w-48 h-48 rounded-full bg-primary/20 blur-[80px]" />
-                <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-secondary/20 blur-[80px]" />
-              </div>
-              <motion.img
-                src={product.image}
-                alt={product.name}
-                className="w-4/5 h-4/5 object-contain relative z-10"
-                initial={{ scale: 0.9 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.5 }}
-              />
+            {/* View toggle */}
+            <div className="flex gap-2">
+              <button
+                onClick={() => setViewMode("image")}
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-300 ${
+                  viewMode === "image"
+                    ? "gradient-bg text-primary-foreground glow"
+                    : "glass-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Image className="w-3.5 h-3.5" /> Photo
+              </button>
+              <button
+                onClick={() => setViewMode("3d")}
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-300 ${
+                  viewMode === "3d"
+                    ? "gradient-bg text-primary-foreground glow"
+                    : "glass-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Box className="w-3.5 h-3.5" /> 360° View
+              </button>
             </div>
+
+            <AnimatePresence mode="wait">
+              {viewMode === "image" ? (
+                <motion.div
+                  key="image"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.3 }}
+                  className="glass-card rounded-3xl aspect-square flex items-center justify-center p-10 relative overflow-hidden"
+                >
+                  <div className="absolute inset-0 opacity-30">
+                    <div className="absolute top-0 left-0 w-48 h-48 rounded-full bg-primary/20 blur-[80px]" />
+                    <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-secondary/20 blur-[80px]" />
+                  </div>
+                  <motion.img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-4/5 h-4/5 object-contain relative z-10"
+                    initial={{ scale: 0.9 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.5 }}
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="3d"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <GlassesViewer3D color={product.colors[selectedColor] || "#1a1a2e"} />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
 
           {/* Product Info */}
