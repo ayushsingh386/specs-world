@@ -26,7 +26,7 @@ const OptimizedImage = memo(({ src, alt, className = "", wrapperClassName = "", 
           observer.disconnect();
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "300px" }
     );
 
     observer.observe(ref.current);
@@ -59,12 +59,12 @@ const OptimizedImage = memo(({ src, alt, className = "", wrapperClassName = "", 
           width={width}
           height={height}
           loading={priority ? "eager" : "lazy"}
-          decoding={priority ? "sync" : "async"}
+          decoding="async"
           fetchPriority={priority ? "high" : "auto"}
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
-          className={`transition-all duration-500 ${
-            loaded ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-sm scale-105"
+          className={`transition-opacity duration-300 ${
+            loaded ? "opacity-100" : "opacity-0"
           } ${className}`}
         />
       ) : null}

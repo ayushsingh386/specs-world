@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, forwardRef } from "react";
 import { motion } from "framer-motion";
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -13,7 +13,7 @@ interface ProductCardProps {
   index?: number;
 }
 
-const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
+const ProductCard = forwardRef<HTMLAnchorElement, ProductCardProps>(({ product, index = 0 }, ref) => {
   const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
@@ -32,7 +32,7 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
   };
 
   return (
-    <Link to={`/product/${product.id}`} className="group block">
+    <Link to={`/product/${product.id}`} className="group block" ref={ref}>
       <motion.div
         whileHover={{ y: -6 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -56,24 +56,14 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-1">
             {product.bestSeller && (
-              <motion.span
-                initial={{ x: -20, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded-lg gradient-bg text-primary-foreground"
-              >
+              <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded-lg gradient-bg text-primary-foreground">
                 Bestseller
-              </motion.span>
+              </span>
             )}
             {product.isNew && (
-              <motion.span
-                initial={{ x: -20, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded-lg bg-accent text-accent-foreground"
-              >
+              <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded-lg bg-accent text-accent-foreground">
                 New
-              </motion.span>
+              </span>
             )}
             {discount > 0 && (
               <span className="px-2 py-1 text-[10px] font-bold rounded-lg bg-destructive text-destructive-foreground">
@@ -126,9 +116,8 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
           {/* Colors */}
           <div className="flex items-center gap-1.5 mt-3">
             {product.colors.map((color) => (
-              <motion.span
+              <span
                 key={color}
-                whileHover={{ scale: 1.3 }}
                 className="w-4 h-4 rounded-full border-2 border-border"
                 style={{ backgroundColor: color }}
               />
@@ -138,6 +127,8 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
       </motion.div>
     </Link>
   );
-};
+});
+
+ProductCard.displayName = "ProductCard";
 
 export default memo(ProductCard);
