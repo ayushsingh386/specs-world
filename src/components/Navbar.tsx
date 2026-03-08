@@ -35,7 +35,7 @@ const Navbar = () => {
     { to: "/products", label: "Eyeglasses" },
     { to: "/products?category=sunglasses", label: "Sunglasses" },
     { to: "/products?category=computer", label: "Computer Glasses" },
-    { to: "/home-eye-test", label: "Home Eye Test" },
+    { to: "/home-eye-test", label: "Eye Care" },
   ];
 
   const handleSearch = (e: React.FormEvent) => {

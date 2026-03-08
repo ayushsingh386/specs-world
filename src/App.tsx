@@ -22,6 +22,8 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Profile = lazy(() => import("./pages/Profile"));
 const HomeEyeTest = lazy(() => import("./pages/HomeEyeTest"));
+const StoreLocator = lazy(() => import("./pages/StoreLocator"));
+const OnlineEyeTest = lazy(() => import("./pages/OnlineEyeTest"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -67,6 +69,8 @@ const App = () => (
                   <Route path="/reset-password" element={<ResetPassword />} />
                   <Route path="/profile" element={<Profile />} />
                   <Route path="/home-eye-test" element={<HomeEyeTest />} />
+                  <Route path="/store-locator" element={<StoreLocator />} />
+                  <Route path="/online-eye-test" element={<OnlineEyeTest />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
