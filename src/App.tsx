@@ -69,6 +69,8 @@ const App = () => (
                   <Route path="/reset-password" element={<ResetPassword />} />
                   <Route path="/profile" element={<Profile />} />
                   <Route path="/home-eye-test" element={<HomeEyeTest />} />
+                  <Route path="/store-locator" element={<StoreLocator />} />
+                  <Route path="/online-eye-test" element={<OnlineEyeTest />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

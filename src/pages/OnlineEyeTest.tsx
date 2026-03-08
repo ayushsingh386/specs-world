@@ -84,8 +84,8 @@ function calculateRisk(answers: Record<number, string>): { level: RiskLevel; sco
   const riskScores: Record<string, number> = {
     excellent: 0, good: 1, fair: 2, poor: 3,
     never: 0, occasionally: 1, often: 2, daily: 3,
-    none: 0, mild: 1, moderate: 2, severe: 3,
-    low: 0, "moderate": 1, high: 2, "very-high": 3,
+    none: 0, mild: 1, "moderate-q": 2, severe: 3,
+    low: 0, moderate: 1, high: 2, "very-high": 3,
     sometimes: 1, frequent: 2, constant: 3,
     slight: 1,
   };
