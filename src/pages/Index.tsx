@@ -30,7 +30,7 @@ import brandPureoptic from "@/assets/brand-pureoptic.jpg";
 
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
-import { ProductGridSkeleton } from "@/components/ProductCardSkeleton";
+import { ProductGridSkeleton, CollectionGridSkeleton, BrandGridSkeleton, ShapeSkeleton } from "@/components/ProductCardSkeleton";
 import OptimizedImage from "@/components/OptimizedImage";
 import { ScrollReveal, StaggerContainer, StaggerItem, PageTransition } from "@/components/ScrollAnimations";
 import Navbar from "@/components/Navbar";
