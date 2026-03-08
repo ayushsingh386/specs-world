@@ -1,9 +1,18 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search, ShoppingCart, Heart, User, Menu, X } from "lucide-react";
+import { Search, ShoppingCart, Heart, User, Menu, X, LogOut } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { toast } from "sonner";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -13,6 +22,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   const { totalItems: cartCount } = useCart();
   const { totalItems: wishlistCount } = useWishlist();
+  const { user, signOut } = useAuth();
 
   const navLinks = [
     { to: "/", label: "Home" },
@@ -29,6 +39,12 @@ const Navbar = () => {
       setSearchOpen(false);
       setSearchQuery("");
     }
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+    toast.success("Signed out");
+    navigate("/");
   };
 
   return (
@@ -61,7 +77,6 @@ const Navbar = () => {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
-          {/* Search */}
           <button
             onClick={() => setSearchOpen(!searchOpen)}
             className="p-2 rounded-xl text-primary-foreground/70 hover:text-primary-foreground transition-colors"
@@ -69,7 +84,6 @@ const Navbar = () => {
             <Search className="w-5 h-5" />
           </button>
 
-          {/* Wishlist */}
           <Link to="/wishlist" className="p-2 rounded-xl text-primary-foreground/70 hover:text-primary-foreground transition-colors relative">
             <Heart className="w-5 h-5" />
             {wishlistCount > 0 && (
@@ -79,7 +93,6 @@ const Navbar = () => {
             )}
           </Link>
 
-          {/* Cart */}
           <Link to="/cart" className="p-2 rounded-xl text-primary-foreground/70 hover:text-primary-foreground transition-colors relative">
             <ShoppingCart className="w-5 h-5" />
             {cartCount > 0 && (
@@ -89,10 +102,46 @@ const Navbar = () => {
             )}
           </Link>
 
-          {/* User (placeholder - links to home for now) */}
-          <Link to="/" className="p-2 rounded-xl text-primary-foreground/70 hover:text-primary-foreground transition-colors hidden md:block">
-            <User className="w-5 h-5" />
-          </Link>
+          {/* User menu */}
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="p-2 rounded-xl text-primary-foreground/70 hover:text-primary-foreground transition-colors hidden md:block">
+                  <div className="w-7 h-7 rounded-full gradient-bg flex items-center justify-center">
+                    <span className="text-xs font-bold text-primary-foreground">
+                      {(user.user_metadata?.full_name || user.email || "U")[0].toUpperCase()}
+                    </span>
+                  </div>
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <div className="px-2 py-1.5">
+                  <p className="text-sm font-medium text-foreground truncate">
+                    {user.user_metadata?.full_name || "User"}
+                  </p>
+                  <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                </div>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => navigate("/wishlist")}>
+                  <Heart className="w-4 h-4 mr-2" /> Wishlist
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => navigate("/cart")}>
+                  <ShoppingCart className="w-4 h-4 mr-2" /> Cart
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleSignOut} className="text-destructive">
+                  <LogOut className="w-4 h-4 mr-2" /> Sign Out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link
+              to="/login"
+              className="p-2 rounded-xl text-primary-foreground/70 hover:text-primary-foreground transition-colors hidden md:block"
+            >
+              <User className="w-5 h-5" />
+            </Link>
+          )}
 
           <button
             className="p-2 rounded-xl text-primary-foreground/70 hover:text-primary-foreground transition-colors lg:hidden"
@@ -149,13 +198,22 @@ const Navbar = () => {
                   {link.label}
                 </Link>
               ))}
-              <Link
-                to="/wishlist"
-                onClick={() => setMobileOpen(false)}
-                className="py-2 px-4 rounded-xl text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm"
-              >
-                Wishlist
-              </Link>
+              {user ? (
+                <button
+                  onClick={() => { handleSignOut(); setMobileOpen(false); }}
+                  className="py-2 px-4 rounded-xl text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm text-left"
+                >
+                  Sign Out
+                </button>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 px-4 rounded-xl text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm"
+                >
+                  Sign In
+                </Link>
+              )}
             </div>
           </motion.div>
         )}
