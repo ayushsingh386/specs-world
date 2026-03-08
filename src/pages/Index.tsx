@@ -267,7 +267,7 @@ const Index = () => {
         </section>
 
         {/* FRAME SHAPES with real images */}
-        <section className="py-12 container mx-auto px-4">
+        <section ref={shapesSection.ref} className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">
               Get the Perfect Shape – Eyeglasses
@@ -275,31 +275,35 @@ const Index = () => {
           </ScrollReveal>
 
           <div className="flex gap-4 md:gap-8 overflow-x-auto pb-4 scrollbar-hide">
-            {frameShapes.map((shape) => (
-              <Link
-                key={shape.shape}
-                to={`/products?shape=${shape.shape}`}
-                className="flex flex-col items-center gap-3 min-w-[100px] md:min-w-[130px] group"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-muted/50 group-hover:ring-2 ring-primary/40 transition-all"
+            {!shapesSection.visible ? (
+              <ShapeSkeleton count={6} />
+            ) : (
+              frameShapes.map((shape) => (
+                <Link
+                  key={shape.shape}
+                  to={`/products?shape=${shape.shape}`}
+                  className="flex flex-col items-center gap-3 min-w-[100px] md:min-w-[130px] group"
                 >
-                  <OptimizedImage
-                    src={shape.image}
-                    alt={shape.name}
-                    className="w-full h-full object-cover"
-                    wrapperClassName="w-full h-full"
-                  />
-                </motion.div>
-                <span className="text-sm font-medium text-foreground">{shape.name}</span>
-              </Link>
-            ))}
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-muted/50 group-hover:ring-2 ring-primary/40 transition-all"
+                  >
+                    <OptimizedImage
+                      src={shape.image}
+                      alt={shape.name}
+                      className="w-full h-full object-cover"
+                      wrapperClassName="w-full h-full"
+                    />
+                  </motion.div>
+                  <span className="text-sm font-medium text-foreground">{shape.name}</span>
+                </Link>
+              ))
+            )}
           </div>
         </section>
 
         {/* TRENDING / BESTSELLERS */}
-        <section className="py-12 container mx-auto px-4">
+        <section className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <div className="flex items-center justify-between mb-8">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">#Trending</h2>
