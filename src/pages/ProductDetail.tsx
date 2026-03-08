@@ -3,19 +3,26 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Heart, ShoppingCart, Star, Shield, Eye, Sun, Check } from "lucide-react";
 import { useProduct, useProducts } from "@/hooks/useProducts";
+import { useCart } from "@/contexts/CartContext";
+import { useWishlist } from "@/contexts/WishlistContext";
 import ProductCard from "@/components/ProductCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const { data: product, isLoading } = useProduct(id);
   const { data: allProducts = [] } = useProducts();
+  const { addToCart } = useCart();
+  const { toggleWishlist, isInWishlist } = useWishlist();
   const [selectedColor, setSelectedColor] = useState(0);
   const [selectedLens, setSelectedLens] = useState<string[]>([]);
   const [quantity, setQuantity] = useState(1);
+
+  const wishlisted = product ? isInWishlist(product.id) : false;
 
   if (isLoading) {
     return (
@@ -60,6 +67,16 @@ const ProductDetail = () => {
 
   const toggleLens = (lens: string) => {
     setSelectedLens((prev) => prev.includes(lens) ? prev.filter((l) => l !== lens) : [...prev, lens]);
+  };
+
+  const handleAddToCart = () => {
+    addToCart(product, quantity, selectedLens, selectedColor);
+    toast.success(`${product.name} added to cart`);
+  };
+
+  const handleToggleWishlist = () => {
+    toggleWishlist(product);
+    toast.success(wishlisted ? "Removed from wishlist" : `${product.name} added to wishlist`);
   };
 
   const lensIcons: Record<string, typeof Shield> = {
@@ -194,11 +211,22 @@ const ProductDetail = () => {
             </div>
 
             <div className="flex gap-3">
-              <Button size="lg" className="flex-1 rounded-xl gradient-bg text-primary-foreground border-0 font-display font-semibold glow h-12">
+              <Button
+                size="lg"
+                onClick={handleAddToCart}
+                className="flex-1 rounded-xl gradient-bg text-primary-foreground border-0 font-display font-semibold glow h-12"
+              >
                 <ShoppingCart className="w-4 h-4 mr-2" /> Add to Cart
               </Button>
-              <Button size="lg" variant="outline" className="rounded-xl glass-card border-border text-foreground hover:bg-muted h-12 px-4">
-                <Heart className="w-5 h-5" />
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={handleToggleWishlist}
+                className={`rounded-xl glass-card border-border hover:bg-muted h-12 px-4 ${
+                  wishlisted ? "text-destructive" : "text-foreground"
+                }`}
+              >
+                <Heart className={`w-5 h-5 ${wishlisted ? "fill-current" : ""}`} />
               </Button>
             </div>
 
