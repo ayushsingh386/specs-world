@@ -156,53 +156,57 @@ interface GlassesViewer3DProps {
   color?: string;
 }
 
-const GlassesViewer3D = ({ color = "#1a1a2e" }: GlassesViewer3DProps) => {
-  const [autoRotate, setAutoRotate] = useState(true);
+const GlassesViewer3D = forwardRef<HTMLDivElement, GlassesViewer3DProps>(
+  ({ color = "#1a1a2e" }, ref) => {
+    const [autoRotate, setAutoRotate] = useState(true);
 
-  return (
-    <div className="relative w-full aspect-square rounded-3xl overflow-hidden glass-card">
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-0 left-0 w-48 h-48 rounded-full bg-primary/30 blur-[80px]" />
-        <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-accent/30 blur-[80px]" />
-      </div>
+    return (
+      <div ref={ref} className="relative w-full aspect-square rounded-3xl overflow-hidden glass-card">
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute top-0 left-0 w-48 h-48 rounded-full bg-primary/30 blur-[80px]" />
+          <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-accent/30 blur-[80px]" />
+        </div>
 
-      <Canvas
-        camera={{ position: [0, 0, 3], fov: 40 }}
-        gl={{ alpha: true, antialias: true }}
-        style={{ background: "transparent" }}
-      >
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={1.5} />
-        <pointLight position={[-3, 2, 3]} intensity={0.8} color="#6366f1" />
-        <pointLight position={[3, -1, 2]} intensity={0.4} color="#8b5cf6" />
-
-        <GlassesModel color={color} autoRotate={autoRotate} />
-        <ContactShadows
-          position={[0, -0.8, 0]}
-          opacity={0.4}
-          scale={4}
-          blur={2.5}
-          far={1.5}
-        />
-        <Environment preset="studio" />
-      </Canvas>
-
-      {/* Controls overlay */}
-      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-        <button
-          onClick={() => setAutoRotate(!autoRotate)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-card text-xs font-medium text-foreground/70 hover:text-foreground transition-colors"
+        <Canvas
+          camera={{ position: [0, 0, 3], fov: 40 }}
+          gl={{ alpha: true, antialias: true }}
+          style={{ background: "transparent" }}
         >
-          <RotateCcw className={`w-3.5 h-3.5 ${autoRotate ? "animate-spin" : ""}`} style={{ animationDuration: "3s" }} />
-          {autoRotate ? "Auto" : "Manual"}
-        </button>
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-card text-xs text-muted-foreground">
-          <Move3D className="w-3.5 h-3.5" />
-          Drag to rotate
+          <ambientLight intensity={0.5} />
+          <directionalLight position={[5, 5, 5]} intensity={1.5} />
+          <pointLight position={[-3, 2, 3]} intensity={0.8} color="#6366f1" />
+          <pointLight position={[3, -1, 2]} intensity={0.4} color="#8b5cf6" />
+
+          <GlassesModel color={color} autoRotate={autoRotate} />
+          <ContactShadows
+            position={[0, -0.8, 0]}
+            opacity={0.4}
+            scale={4}
+            blur={2.5}
+            far={1.5}
+          />
+          <Environment preset="studio" />
+        </Canvas>
+
+        {/* Controls overlay */}
+        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+          <button
+            onClick={() => setAutoRotate(!autoRotate)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-card text-xs font-medium text-foreground/70 hover:text-foreground transition-colors"
+          >
+            <RotateCcw className={`w-3.5 h-3.5 ${autoRotate ? "animate-spin" : ""}`} style={{ animationDuration: "3s" }} />
+            {autoRotate ? "Auto" : "Manual"}
+          </button>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-card text-xs text-muted-foreground">
+            <Move3D className="w-3.5 h-3.5" />
+            Drag to rotate
+          </div>
         </div>
       </div>
-    </div>
-  );
-};
+    );
+  }
+);
+
+GlassesViewer3D.displayName = "GlassesViewer3D";
 
 export default GlassesViewer3D;
