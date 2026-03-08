@@ -1,6 +1,12 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useCallback } from "react";
 import { Upload, Trash2, GripVertical, Image as ImageIcon } from "lucide-react";
-import { useProductImages, useUploadProductImage, useDeleteProductImage } from "@/hooks/useProductImages";
+import {
+  useProductImages,
+  useUploadProductImage,
+  useDeleteProductImage,
+  useReorderProductImages,
+  ProductImage,
+} from "@/hooks/useProductImages";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -12,8 +18,11 @@ const AdminProductGallery = ({ productId }: Props) => {
   const { data: images = [], isLoading } = useProductImages(productId);
   const uploadMutation = useUploadProductImage();
   const deleteMutation = useDeleteProductImage();
+  const reorderMutation = useReorderProductImages();
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+  const [dragIdx, setDragIdx] = useState<number | null>(null);
+  const [overIdx, setOverIdx] = useState<number | null>(null);
 
   const handleFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -44,6 +53,49 @@ const AdminProductGallery = ({ productId }: Props) => {
     } catch {
       toast.error("Failed to remove image");
     }
+  };
+
+  const handleDragStart = (idx: number) => {
+    setDragIdx(idx);
+  };
+
+  const handleDragOver = (e: React.DragEvent, idx: number) => {
+    e.preventDefault();
+    setOverIdx(idx);
+  };
+
+  const handleDrop = useCallback(
+    async (dropIdx: number) => {
+      if (dragIdx === null || dragIdx === dropIdx) {
+        setDragIdx(null);
+        setOverIdx(null);
+        return;
+      }
+
+      const reordered = [...images];
+      const [moved] = reordered.splice(dragIdx, 1);
+      reordered.splice(dropIdx, 0, moved);
+
+      const updates = reordered.map((img, i) => ({
+        id: img.id,
+        display_order: i,
+      }));
+
+      setDragIdx(null);
+      setOverIdx(null);
+
+      try {
+        await reorderMutation.mutateAsync({ images: updates });
+      } catch {
+        toast.error("Failed to save new order");
+      }
+    },
+    [dragIdx, images, reorderMutation]
+  );
+
+  const handleDragEnd = () => {
+    setDragIdx(null);
+    setOverIdx(null);
   };
 
   return (
@@ -82,21 +134,35 @@ const AdminProductGallery = ({ productId }: Props) => {
         >
           <ImageIcon className="w-8 h-8 text-muted-foreground mb-2" />
           <p className="text-xs text-muted-foreground">Click to add gallery images</p>
-          <p className="text-[10px] text-muted-foreground/60">Multiple files supported</p>
+          <p className="text-[10px] text-muted-foreground/60">Drag to reorder · Multiple files supported</p>
         </div>
       ) : (
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
           {images.map((img, idx) => (
             <div
               key={img.id}
-              className="relative group aspect-square rounded-xl border border-border overflow-hidden bg-muted/30"
+              draggable
+              onDragStart={() => handleDragStart(idx)}
+              onDragOver={(e) => handleDragOver(e, idx)}
+              onDrop={() => handleDrop(idx)}
+              onDragEnd={handleDragEnd}
+              className={`relative group aspect-square rounded-xl border overflow-hidden bg-muted/30 cursor-grab active:cursor-grabbing transition-all duration-150 ${
+                dragIdx === idx
+                  ? "opacity-40 scale-95 border-primary"
+                  : overIdx === idx && dragIdx !== null
+                  ? "ring-2 ring-primary border-primary scale-105"
+                  : "border-border"
+              }`}
             >
               <img
                 src={img.image_url}
                 alt={img.label || `Image ${idx + 1}`}
-                className="w-full h-full object-contain p-1"
+                className="w-full h-full object-contain p-1 pointer-events-none"
               />
               <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
+                <div className="p-1.5 rounded-lg bg-muted/80 text-foreground" title="Drag to reorder">
+                  <GripVertical className="w-3.5 h-3.5" />
+                </div>
                 <button
                   onClick={() => handleDelete(img.id)}
                   className="p-1.5 rounded-lg bg-destructive/80 text-white hover:bg-destructive transition-colors"
