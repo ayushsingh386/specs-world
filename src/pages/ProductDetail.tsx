@@ -17,6 +17,7 @@ import ProductReviews from "@/components/ProductReviews";
 const ProductDetail = () => {
   const { id } = useParams();
   const { data: product, isLoading } = useProduct(id);
+  const { data: galleryData = [] } = useProductImages(id);
   const { data: allProducts = [] } = useProducts();
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
