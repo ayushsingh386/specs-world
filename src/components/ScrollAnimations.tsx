@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ReactNode, useRef } from "react";
+import { ReactNode, useRef, forwardRef } from "react";
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -86,19 +86,23 @@ export const StaggerContainer = ({ children, className = "", staggerDelay = 0.1 
   );
 };
 
-export const StaggerItem = ({ children, className = "" }: { children: ReactNode; className?: string }) => {
-  return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-};
+export const StaggerItem = forwardRef<HTMLDivElement, { children: ReactNode; className?: string }>(
+  ({ children, className = "" }, ref) => {
+    return (
+      <motion.div
+        ref={ref}
+        variants={{
+          hidden: { opacity: 0, y: 30 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+        }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+);
+StaggerItem.displayName = "StaggerItem";
 
 export const PageTransition = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <motion.div
