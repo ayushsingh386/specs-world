@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Eye, EyeOff, Mail, Lock, UserPlus, User } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, UserPlus, User, Phone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,13 +12,14 @@ const Signup = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !password || !fullName.trim()) {
+    if (!email.trim() || !password || !fullName.trim() || !phone.trim()) {
       toast.error("Please fill in all fields");
       return;
     }
@@ -26,12 +27,17 @@ const Signup = () => {
       toast.error("Password must be at least 6 characters");
       return;
     }
+    const phoneClean = phone.trim().replace(/\s/g, "");
+    if (!/^\+?\d{10,15}$/.test(phoneClean)) {
+      toast.error("Please enter a valid phone number");
+      return;
+    }
     setLoading(true);
     const { error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
-        data: { full_name: fullName.trim() },
+        data: { full_name: fullName.trim(), phone: phoneClean },
         emailRedirectTo: window.location.origin,
       },
     });
@@ -72,6 +78,18 @@ const Signup = () => {
                   onChange={(e) => setFullName(e.target.value)}
                   className="pl-10 rounded-xl bg-background/50 border-border h-12"
                   maxLength={100}
+                  required
+                />
+              </div>
+              <div className="relative">
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  type="tel"
+                  placeholder="Phone number (e.g. 9876543210)"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="pl-10 rounded-xl bg-background/50 border-border h-12"
+                  maxLength={15}
                   required
                 />
               </div>
