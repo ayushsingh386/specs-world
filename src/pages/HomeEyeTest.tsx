@@ -18,6 +18,15 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import heroImg from "@/assets/home-eye-test.jpg";
+import eyeTestCompImg from "@/assets/eye-test-comprehensive.jpg";
+import eyeTestRetinaImg from "@/assets/eye-test-retina.jpg";
+import eyeTestKidsImg from "@/assets/eye-test-kids.jpg";
+
+const eyeTestTypes = [
+  { img: eyeTestCompImg, title: "Comprehensive Eye Test", desc: "Complete vision assessment including refraction, eye pressure & health screening for adults.", color: "from-primary/20 to-primary/5" },
+  { img: eyeTestRetinaImg, title: "Digital Retina Screening", desc: "Advanced digital imaging to detect early signs of diabetic retinopathy & macular degeneration.", color: "from-accent/20 to-accent/5" },
+  { img: eyeTestKidsImg, title: "Kids Eye Checkup", desc: "Gentle, fun eye exams designed for children — catching vision issues early for better development.", color: "from-secondary/20 to-secondary/5" },
+];
 
 const timeSlots = [
   "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
