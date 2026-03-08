@@ -1,18 +1,40 @@
-import { useState } from "react";
+import { useState, useRef, useEffect, memo } from "react";
 
 interface OptimizedImageProps {
   src: string;
   alt: string;
   className?: string;
   wrapperClassName?: string;
+  priority?: boolean;
+  width?: number;
+  height?: number;
 }
 
-const OptimizedImage = ({ src, alt, className = "", wrapperClassName = "" }: OptimizedImageProps) => {
+const OptimizedImage = memo(({ src, alt, className = "", wrapperClassName = "", priority = false, width, height }: OptimizedImageProps) => {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
+  const [inView, setInView] = useState(priority);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (priority || !ref.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [priority]);
 
   return (
-    <div className={`relative overflow-hidden ${wrapperClassName}`}>
+    <div ref={ref} className={`relative overflow-hidden ${wrapperClassName}`}>
       {/* Shimmer placeholder */}
       {!loaded && !error && (
         <div className="absolute inset-0 bg-muted/30">
@@ -30,20 +52,26 @@ const OptimizedImage = ({ src, alt, className = "", wrapperClassName = "" }: Opt
         <div className="absolute inset-0 flex items-center justify-center bg-muted/20">
           <span className="text-muted-foreground text-xs">Image unavailable</span>
         </div>
-      ) : (
+      ) : inView ? (
         <img
           src={src}
           alt={alt}
-          loading="lazy"
+          width={width}
+          height={height}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          fetchPriority={priority ? "high" : "auto"}
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
-          className={`transition-all duration-700 ${
+          className={`transition-all duration-500 ${
             loaded ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-sm scale-105"
           } ${className}`}
         />
-      )}
+      ) : null}
     </div>
   );
-};
+});
+
+OptimizedImage.displayName = "OptimizedImage";
 
 export default OptimizedImage;
