@@ -37,7 +37,7 @@ const Signup = () => {
       email: email.trim(),
       password,
       options: {
-        data: { full_name: fullName.trim() },
+        data: { full_name: fullName.trim(), phone: phoneClean },
         emailRedirectTo: window.location.origin,
       },
     });
