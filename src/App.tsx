@@ -75,6 +75,10 @@ const App = () => (
                   <Route path="/home-eye-test" element={<HomeEyeTest />} />
                   <Route path="/store-locator" element={<StoreLocator />} />
                   <Route path="/online-eye-test" element={<OnlineEyeTest />} />
+                  <Route path="/admin" element={<Admin />} />
+                  <Route path="/about" element={<AboutUs />} />
+                  <Route path="/contact" element={<ContactUs />} />
+                  <Route path="/faq" element={<FAQ />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
