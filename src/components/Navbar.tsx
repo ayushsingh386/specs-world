@@ -70,6 +70,7 @@ const Navbar = () => {
             <Link
               key={link.to}
               to={link.to}
+              onMouseEnter={() => prefetchRoute(link.to)}
               className={`text-sm font-medium transition-colors duration-300 ${
                 location.pathname === link.to
                   ? "text-primary-foreground"
