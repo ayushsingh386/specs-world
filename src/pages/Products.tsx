@@ -11,8 +11,9 @@ import Footer from "@/components/Footer";
 const Products = () => {
   const [searchParams] = useSearchParams();
   const initialCategory = searchParams.get("category") || "all";
+  const initialSearch = searchParams.get("search") || "";
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [category, setCategory] = useState(initialCategory);
   const [gender, setGender] = useState("all");
   const [shape, setShape] = useState("all");

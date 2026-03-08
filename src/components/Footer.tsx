@@ -17,24 +17,34 @@ const Footer = () => {
             </p>
           </div>
 
-          {[
-            { title: "Shop", links: ["Eyeglasses", "Sunglasses", "Computer Glasses", "Kids"] },
-            { title: "Support", links: ["Contact Us", "FAQs", "Shipping", "Returns"] },
-            { title: "Company", links: ["About", "Careers", "Press", "Blog"] },
-          ].map((col) => (
-            <div key={col.title}>
-              <h4 className="font-display font-semibold text-primary-foreground mb-4">{col.title}</h4>
-              <ul className="space-y-2">
-                {col.links.map((link) => (
-                  <li key={link}>
-                    <Link to="#" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">
-                      {link}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div>
+            <h4 className="font-display font-semibold text-primary-foreground mb-4">Shop</h4>
+            <ul className="space-y-2">
+              <li><Link to="/products" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Eyeglasses</Link></li>
+              <li><Link to="/products?category=sunglasses" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Sunglasses</Link></li>
+              <li><Link to="/products?category=computer" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Computer Glasses</Link></li>
+              <li><Link to="/products?category=kids" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Kids</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-display font-semibold text-primary-foreground mb-4">Account</h4>
+            <ul className="space-y-2">
+              <li><Link to="/cart" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Cart</Link></li>
+              <li><Link to="/wishlist" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Wishlist</Link></li>
+              <li><Link to="/products" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Browse All</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-display font-semibold text-primary-foreground mb-4">Company</h4>
+            <ul className="space-y-2">
+              <li><Link to="/" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">About</Link></li>
+              <li><Link to="/" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Contact</Link></li>
+              <li><Link to="/" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Terms of Service</Link></li>
+            </ul>
+          </div>
         </div>
 
         <div className="mt-12 pt-8 border-t border-primary-foreground/10 text-center">
