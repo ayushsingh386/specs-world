@@ -77,14 +77,15 @@ const Index = () => {
                   Shop Now <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => toast.info("Virtual Try-On coming soon! Stay tuned.")}
-                className="rounded-xl glass-card text-primary-foreground border-primary-foreground/20 font-display font-semibold px-8 h-12 hover:bg-primary-foreground/10"
-              >
-                Try Virtually
-              </Button>
+              <Link to="/try-on">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-xl glass-card text-primary-foreground border-primary-foreground/20 font-display font-semibold px-8 h-12 hover:bg-primary-foreground/10"
+                >
+                  Try Virtually
+                </Button>
+              </Link>
             </motion.div>
 
             {/* Stats */}
@@ -189,13 +190,14 @@ const Index = () => {
                   Use your camera to try on glasses virtually. Our AI analyzes your face shape 
                   and recommends the perfect frames.
                 </p>
-                <Button
-                  size="lg"
-                  onClick={() => toast.info("Virtual Try-On coming soon! Stay tuned.")}
-                  className="rounded-xl gradient-bg text-primary-foreground border-0 font-display font-semibold glow px-8 h-12"
-                >
-                  Try Now — It's Free <Sparkles className="w-4 h-4 ml-2" />
-                </Button>
+                <Link to="/try-on">
+                  <Button
+                    size="lg"
+                    className="rounded-xl gradient-bg text-primary-foreground border-0 font-display font-semibold glow px-8 h-12"
+                  >
+                    Try Now — It's Free <Sparkles className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
               </motion.div>
             </div>
           </div>

@@ -2,6 +2,28 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Product } from "@/data/products";
 
+import glasses1 from "@/assets/glasses-1.png";
+import glasses2 from "@/assets/glasses-2.png";
+import glasses3 from "@/assets/glasses-3.png";
+import glasses4 from "@/assets/glasses-4.png";
+import glasses5 from "@/assets/glasses-5.png";
+import glasses6 from "@/assets/glasses-6.png";
+
+const imageMap: Record<string, string> = {
+  "glasses-1": glasses1,
+  "glasses-2": glasses2,
+  "glasses-3": glasses3,
+  "glasses-4": glasses4,
+  "glasses-5": glasses5,
+  "glasses-6": glasses6,
+};
+
+const resolveImage = (imageUrl: string | null): string => {
+  if (!imageUrl) return "";
+  if (imageUrl.startsWith("http")) return imageUrl;
+  return imageMap[imageUrl] ?? imageUrl;
+};
+
 interface SupabaseProduct {
   id: string;
   name: string;
@@ -27,7 +49,7 @@ const mapToProduct = (p: SupabaseProduct): Product => ({
   brand: p.brand,
   price: p.price,
   originalPrice: p.original_price ?? p.price,
-  image: p.image_url ?? "",
+  image: resolveImage(p.image_url),
   category: p.category as Product["category"],
   gender: p.gender as Product["gender"],
   frameShape: p.frame_shape as Product["frameShape"],
