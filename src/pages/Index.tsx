@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState, useEffect, useRef } from "react";
+import { Suspense, lazy, useState, useEffect, useRef, useCallback } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, ChevronRight, Sparkles, Eye, Home, Smartphone, Star } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -30,7 +30,7 @@ import brandPureoptic from "@/assets/brand-pureoptic.jpg";
 
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
-import { ProductGridSkeleton } from "@/components/ProductCardSkeleton";
+import { ProductGridSkeleton, CollectionGridSkeleton, BrandGridSkeleton, ShapeSkeleton } from "@/components/ProductCardSkeleton";
 import OptimizedImage from "@/components/OptimizedImage";
 import { ScrollReveal, StaggerContainer, StaggerItem, PageTransition } from "@/components/ScrollAnimations";
 import Navbar from "@/components/Navbar";
@@ -187,11 +187,31 @@ const HeroCarousel = () => {
   );
 };
 
+/* ─── Lazy section hook ─── */
+const useLazySection = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } },
+      { rootMargin: "200px" }
+    );
+    obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
+  return { ref, visible };
+};
+
 /* ─── Main Page ─── */
 const Index = () => {
   const { data: products = [], isLoading } = useProducts();
   const bestSellers = products.filter((p) => p.bestSeller);
   const newArrivals = products.filter((p) => p.isNew);
+
+  const shapesSection = useLazySection();
+  const collectionsSection = useLazySection();
+  const brandsSection = useLazySection();
 
   const testimonials = [
     { name: "Priya Sharma", text: "The virtual try-on feature is incredible! Found my perfect frames without leaving home.", rating: 5 },
@@ -247,7 +267,7 @@ const Index = () => {
         </section>
 
         {/* FRAME SHAPES with real images */}
-        <section className="py-12 container mx-auto px-4">
+        <section ref={shapesSection.ref} className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">
               Get the Perfect Shape – Eyeglasses
@@ -255,31 +275,35 @@ const Index = () => {
           </ScrollReveal>
 
           <div className="flex gap-4 md:gap-8 overflow-x-auto pb-4 scrollbar-hide">
-            {frameShapes.map((shape) => (
-              <Link
-                key={shape.shape}
-                to={`/products?shape=${shape.shape}`}
-                className="flex flex-col items-center gap-3 min-w-[100px] md:min-w-[130px] group"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-muted/50 group-hover:ring-2 ring-primary/40 transition-all"
+            {!shapesSection.visible ? (
+              <ShapeSkeleton count={6} />
+            ) : (
+              frameShapes.map((shape) => (
+                <Link
+                  key={shape.shape}
+                  to={`/products?shape=${shape.shape}`}
+                  className="flex flex-col items-center gap-3 min-w-[100px] md:min-w-[130px] group"
                 >
-                  <OptimizedImage
-                    src={shape.image}
-                    alt={shape.name}
-                    className="w-full h-full object-cover"
-                    wrapperClassName="w-full h-full"
-                  />
-                </motion.div>
-                <span className="text-sm font-medium text-foreground">{shape.name}</span>
-              </Link>
-            ))}
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-muted/50 group-hover:ring-2 ring-primary/40 transition-all"
+                  >
+                    <OptimizedImage
+                      src={shape.image}
+                      alt={shape.name}
+                      className="w-full h-full object-cover"
+                      wrapperClassName="w-full h-full"
+                    />
+                  </motion.div>
+                  <span className="text-sm font-medium text-foreground">{shape.name}</span>
+                </Link>
+              ))
+            )}
           </div>
         </section>
 
         {/* TRENDING / BESTSELLERS */}
-        <section className="py-12 container mx-auto px-4">
+        <section className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <div className="flex items-center justify-between mb-8">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">#Trending</h2>
@@ -302,84 +326,96 @@ const Index = () => {
           </StaggerContainer>
         </section>
 
-        {/* EXCLUSIVELY AT VISIONX – with real images */}
-        <section className="py-12 container mx-auto px-4">
+        {/* EXCLUSIVELY AT VISIONX */}
+        <section ref={collectionsSection.ref} className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">
               Exclusively at VisionX
             </h2>
           </ScrollReveal>
 
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {collections.map((col) => (
-              <StaggerItem key={col.title}>
-                <Link to="/products">
-                  <motion.div
-                    whileHover={{ y: -4 }}
-                    className="rounded-2xl overflow-hidden h-52 md:h-60 relative cursor-pointer group"
-                  >
-                    <OptimizedImage
-                      src={col.image}
-                      alt={col.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      wrapperClassName="absolute inset-0"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
-                      <h3 className="font-display text-xl font-bold text-primary-foreground">{col.title}</h3>
-                      <p className="text-primary-foreground/70 text-sm">{col.subtitle}</p>
-                    </div>
-                    <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                      <ChevronRight className="w-5 h-5 text-primary-foreground" />
-                    </div>
-                  </motion.div>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {!collectionsSection.visible ? (
+              <CollectionGridSkeleton count={6} />
+            ) : (
+              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 col-span-full">
+                {collections.map((col) => (
+                  <StaggerItem key={col.title}>
+                    <Link to="/products">
+                      <motion.div
+                        whileHover={{ y: -4 }}
+                        className="rounded-2xl overflow-hidden h-52 md:h-60 relative cursor-pointer group"
+                      >
+                        <OptimizedImage
+                          src={col.image}
+                          alt={col.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          wrapperClassName="absolute inset-0"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
+                          <h3 className="font-display text-xl font-bold text-primary-foreground">{col.title}</h3>
+                          <p className="text-primary-foreground/70 text-sm">{col.subtitle}</p>
+                        </div>
+                        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                          <ChevronRight className="w-5 h-5 text-primary-foreground" />
+                        </div>
+                      </motion.div>
+                    </Link>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            )}
+          </div>
         </section>
 
-        {/* OUR BRANDS – with real images */}
-        <section className="py-12 container mx-auto px-4">
+        {/* OUR BRANDS */}
+        <section ref={brandsSection.ref} className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">Our Brands</h2>
           </ScrollReveal>
 
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {brands.map((brand) => (
-              <StaggerItem key={brand.name}>
-                <Link to="/products">
-                  <motion.div
-                    whileHover={{ y: -4, scale: 1.01 }}
-                    className="rounded-2xl overflow-hidden h-48 relative group"
-                  >
-                    <OptimizedImage
-                      src={brand.image}
-                      alt={brand.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      wrapperClassName="absolute inset-0"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6 z-10 flex items-end justify-between">
-                      <div>
-                        <h3 className="font-display text-lg font-bold text-primary-foreground uppercase tracking-wide">
-                          {brand.name}
-                        </h3>
-                        <p className="text-primary-foreground/70 text-sm">{brand.tagline}</p>
-                      </div>
-                      <span className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-foreground/20 text-primary-foreground text-xs font-medium backdrop-blur-sm group-hover:bg-primary-foreground/30 transition-colors">
-                        Shop <ChevronRight className="w-3 h-3" />
-                      </span>
-                    </div>
-                  </motion.div>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {!brandsSection.visible ? (
+              <BrandGridSkeleton count={6} />
+            ) : (
+              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 col-span-full">
+                {brands.map((brand) => (
+                  <StaggerItem key={brand.name}>
+                    <Link to="/products">
+                      <motion.div
+                        whileHover={{ y: -4, scale: 1.01 }}
+                        className="rounded-2xl overflow-hidden h-48 relative group"
+                      >
+                        <OptimizedImage
+                          src={brand.image}
+                          alt={brand.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          wrapperClassName="absolute inset-0"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 p-6 z-10 flex items-end justify-between">
+                          <div>
+                            <h3 className="font-display text-lg font-bold text-primary-foreground uppercase tracking-wide">
+                              {brand.name}
+                            </h3>
+                            <p className="text-primary-foreground/70 text-sm">{brand.tagline}</p>
+                          </div>
+                          <span className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-foreground/20 text-primary-foreground text-xs font-medium backdrop-blur-sm group-hover:bg-primary-foreground/30 transition-colors">
+                            Shop <ChevronRight className="w-3 h-3" />
+                          </span>
+                        </div>
+                      </motion.div>
+                    </Link>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            )}
+          </div>
         </section>
 
         {/* VIRTUAL TRY-ON PROMO */}
-        <section className="py-12">
+        <section className="py-12 cv-auto">
           <div className="container mx-auto px-4">
             <ScrollReveal direction="scale">
               <div className="rounded-3xl overflow-hidden relative" style={{ background: "var(--gradient-dark)" }}>
@@ -415,7 +451,7 @@ const Index = () => {
         </section>
 
         {/* NEW ARRIVALS */}
-        <section className="py-12 container mx-auto px-4">
+        <section className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <div className="flex items-center justify-between mb-8">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">New Arrivals</h2>
@@ -439,7 +475,7 @@ const Index = () => {
         </section>
 
         {/* FREE EYE CHECK UP */}
-        <section className="py-12 container mx-auto px-4">
+        <section className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">
               Get a FREE Eye Check Up
@@ -483,7 +519,7 @@ const Index = () => {
         </section>
 
         {/* TESTIMONIALS */}
-        <section className="py-12 container mx-auto px-4">
+        <section className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <div className="text-center mb-10">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">What Customers Say</h2>
