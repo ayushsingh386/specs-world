@@ -25,6 +25,11 @@ const Navbar = () => {
   const { totalItems: wishlistCount } = useWishlist();
   const { user, signOut } = useAuth();
 
+  // Prefetch adjacent routes on mount
+  useEffect(() => {
+    prefetchAdjacentRoutes(location.pathname);
+  }, [location.pathname]);
+
   const navLinks = [
     { to: "/", label: "Home" },
     { to: "/products", label: "Eyeglasses" },
