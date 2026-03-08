@@ -22,6 +22,7 @@ const ProductDetail = () => {
   const [selectedColor, setSelectedColor] = useState(0);
   const [selectedLens, setSelectedLens] = useState<string[]>([]);
   const [quantity, setQuantity] = useState(1);
+  const [viewMode, setViewMode] = useState<"image" | "3d">("image");
 
   const wishlisted = product ? isInWishlist(product.id) : false;
 
