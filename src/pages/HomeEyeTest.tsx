@@ -18,6 +18,15 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import heroImg from "@/assets/home-eye-test.jpg";
+import eyeTestCompImg from "@/assets/eye-test-comprehensive.jpg";
+import eyeTestRetinaImg from "@/assets/eye-test-retina.jpg";
+import eyeTestKidsImg from "@/assets/eye-test-kids.jpg";
+
+const eyeTestTypes = [
+  { img: eyeTestCompImg, title: "Comprehensive Eye Test", desc: "Complete vision assessment including refraction, eye pressure & health screening for adults.", color: "from-primary/20 to-primary/5" },
+  { img: eyeTestRetinaImg, title: "Digital Retina Screening", desc: "Advanced digital imaging to detect early signs of diabetic retinopathy & macular degeneration.", color: "from-accent/20 to-accent/5" },
+  { img: eyeTestKidsImg, title: "Kids Eye Checkup", desc: "Gentle, fun eye exams designed for children — catching vision issues early for better development.", color: "from-secondary/20 to-secondary/5" },
+];
 
 const timeSlots = [
   "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
@@ -141,6 +150,33 @@ export default function HomeEyeTest() {
                 <p className="text-sm text-muted-foreground">Tests completed</p>
               </div>
             </motion.div>
+          </div>
+        </section>
+
+        {/* Eye Test Types */}
+        <section className="container mx-auto px-4 py-16">
+          <h2 className="font-display text-2xl lg:text-3xl font-bold text-foreground text-center mb-3">Types of Eye Tests We Offer</h2>
+          <p className="text-muted-foreground text-center mb-10 max-w-lg mx-auto">Our certified optometrists bring hospital-grade equipment right to your doorstep</p>
+          <div className="grid md:grid-cols-3 gap-6">
+            {eyeTestTypes.map((t, i) => (
+              <motion.div
+                key={t.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15, duration: 0.5 }}
+                className="group rounded-2xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-all duration-300"
+              >
+                <div className="relative h-52 overflow-hidden">
+                  <img src={t.img} alt={t.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${t.color} opacity-60`} />
+                </div>
+                <div className="p-5">
+                  <h3 className="font-display font-semibold text-lg text-foreground mb-2">{t.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{t.desc}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </section>
 
