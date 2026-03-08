@@ -177,6 +177,54 @@ export type Database = {
           },
         ]
       }
+      prescriptions: {
+        Row: {
+          created_at: string
+          id: string
+          label: string | null
+          left_axis: number | null
+          left_cylinder: number | null
+          left_sphere: number | null
+          notes: string | null
+          pd: number | null
+          right_axis: number | null
+          right_cylinder: number | null
+          right_sphere: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          label?: string | null
+          left_axis?: number | null
+          left_cylinder?: number | null
+          left_sphere?: number | null
+          notes?: string | null
+          pd?: number | null
+          right_axis?: number | null
+          right_cylinder?: number | null
+          right_sphere?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          label?: string | null
+          left_axis?: number | null
+          left_cylinder?: number | null
+          left_sphere?: number | null
+          notes?: string | null
+          pd?: number | null
+          right_axis?: number | null
+          right_cylinder?: number | null
+          right_sphere?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           best_seller: boolean | null
