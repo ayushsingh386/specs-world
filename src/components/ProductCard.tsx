@@ -13,7 +13,7 @@ interface ProductCardProps {
   index?: number;
 }
 
-const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(({ product, index = 0 }, ref) => {
+const ProductCard = forwardRef<HTMLAnchorElement, ProductCardProps>(({ product, index = 0 }, ref) => {
   const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
