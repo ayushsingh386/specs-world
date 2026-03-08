@@ -187,11 +187,31 @@ const HeroCarousel = () => {
   );
 };
 
+/* ─── Lazy section hook ─── */
+const useLazySection = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } },
+      { rootMargin: "200px" }
+    );
+    obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
+  return { ref, visible };
+};
+
 /* ─── Main Page ─── */
 const Index = () => {
   const { data: products = [], isLoading } = useProducts();
   const bestSellers = products.filter((p) => p.bestSeller);
   const newArrivals = products.filter((p) => p.isNew);
+
+  const shapesSection = useLazySection();
+  const collectionsSection = useLazySection();
+  const brandsSection = useLazySection();
 
   const testimonials = [
     { name: "Priya Sharma", text: "The virtual try-on feature is incredible! Found my perfect frames without leaving home.", rating: 5 },
