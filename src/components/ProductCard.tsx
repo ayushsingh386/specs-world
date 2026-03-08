@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { motion } from "framer-motion";
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -139,4 +140,4 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
   );
 };
 
-export default ProductCard;
+export default memo(ProductCard);

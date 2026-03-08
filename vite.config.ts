@@ -40,6 +40,15 @@ export default defineConfig(({ mode }) => ({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+          {
+            urlPattern: /\.(?:png|jpg|jpeg|svg|webp)$/i,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "image-cache",
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
         ],
       },
       manifest: {
@@ -66,11 +75,18 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
+    target: "es2020",
+    cssCodeSplit: true,
     rollupOptions: {
       output: {
         manualChunks: {
+          "react-vendor": ["react", "react-dom"],
+          "router": ["react-router-dom"],
+          "query": ["@tanstack/react-query"],
+          "motion": ["framer-motion"],
           "three-vendor": ["three", "@react-three/fiber", "@react-three/drei"],
-          "ui-vendor": ["framer-motion", "recharts"],
+          "ui-vendor": ["recharts"],
+          "supabase": ["@supabase/supabase-js"],
         },
       },
     },

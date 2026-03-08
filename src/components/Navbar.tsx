@@ -1,7 +1,8 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Search, ShoppingCart, Heart, User, Menu, X, LogOut } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { prefetchRoute, prefetchAdjacentRoutes } from "@/lib/prefetch";
 import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import { useAuth } from "@/contexts/AuthContext";
@@ -23,6 +24,11 @@ const Navbar = () => {
   const { totalItems: cartCount } = useCart();
   const { totalItems: wishlistCount } = useWishlist();
   const { user, signOut } = useAuth();
+
+  // Prefetch adjacent routes on mount
+  useEffect(() => {
+    prefetchAdjacentRoutes(location.pathname);
+  }, [location.pathname]);
 
   const navLinks = [
     { to: "/", label: "Home" },
@@ -64,6 +70,7 @@ const Navbar = () => {
             <Link
               key={link.to}
               to={link.to}
+              onMouseEnter={() => prefetchRoute(link.to)}
               className={`text-sm font-medium transition-colors duration-300 ${
                 location.pathname === link.to
                   ? "text-primary-foreground"
