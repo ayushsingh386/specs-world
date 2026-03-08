@@ -19,12 +19,17 @@ const Signup = () => {
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !password || !fullName.trim()) {
+    if (!email.trim() || !password || !fullName.trim() || !phone.trim()) {
       toast.error("Please fill in all fields");
       return;
     }
     if (password.length < 6) {
       toast.error("Password must be at least 6 characters");
+      return;
+    }
+    const phoneClean = phone.trim().replace(/\s/g, "");
+    if (!/^\+?\d{10,15}$/.test(phoneClean)) {
+      toast.error("Please enter a valid phone number");
       return;
     }
     setLoading(true);
