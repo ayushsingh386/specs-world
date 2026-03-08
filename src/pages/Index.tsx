@@ -76,7 +76,12 @@ const Index = () => {
                   Shop Now <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="rounded-xl glass-card text-primary-foreground border-primary-foreground/20 font-display font-semibold px-8 h-12 hover:bg-primary-foreground/10">
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => toast.info("Virtual Try-On coming soon! Stay tuned.")}
+                className="rounded-xl glass-card text-primary-foreground border-primary-foreground/20 font-display font-semibold px-8 h-12 hover:bg-primary-foreground/10"
+              >
                 Try Virtually
               </Button>
             </motion.div>
