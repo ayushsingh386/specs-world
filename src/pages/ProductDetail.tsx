@@ -105,72 +105,77 @@ const ProductDetail = () => {
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {/* Product Image / 3D Viewer */}
+          {/* Product Image Gallery */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             className="space-y-3"
           >
-            {/* View toggle */}
-            <div className="flex gap-2">
-              <button
-                onClick={() => setViewMode("image")}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-300 ${
-                  viewMode === "image"
-                    ? "gradient-bg text-primary-foreground glow"
-                    : "glass-card text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Image className="w-3.5 h-3.5" /> Photo
-              </button>
-              <button
-                onClick={() => setViewMode("3d")}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-300 ${
-                  viewMode === "3d"
-                    ? "gradient-bg text-primary-foreground glow"
-                    : "glass-card text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Box className="w-3.5 h-3.5" /> 360° View
-              </button>
+            {/* Main image */}
+            <div className="glass-card rounded-3xl aspect-square flex items-center justify-center p-10 relative overflow-hidden group">
+              <div className="absolute inset-0 opacity-30">
+                <div className="absolute top-0 left-0 w-48 h-48 rounded-full bg-primary/20 blur-[80px]" />
+                <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-secondary/20 blur-[80px]" />
+              </div>
+
+              {/* Navigation arrows */}
+              {galleryImages.length > 1 && (
+                <>
+                  <button
+                    onClick={() => setSelectedImageIndex((i) => (i - 1 + galleryImages.length) % galleryImages.length)}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl glass-card opacity-0 group-hover:opacity-100 transition-opacity text-foreground/70 hover:text-foreground"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    onClick={() => setSelectedImageIndex((i) => (i + 1) % galleryImages.length)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl glass-card opacity-0 group-hover:opacity-100 transition-opacity text-foreground/70 hover:text-foreground"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={selectedImageIndex}
+                  src={galleryImages[selectedImageIndex]}
+                  alt={`${product.name} - view ${selectedImageIndex + 1}`}
+                  className="w-4/5 h-4/5 object-contain relative z-10"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.3 }}
+                />
+              </AnimatePresence>
+
+              {/* Image counter */}
+              {galleryImages.length > 1 && (
+                <span className="absolute bottom-4 right-4 z-20 px-2.5 py-1 rounded-lg glass-card text-[10px] font-semibold text-muted-foreground">
+                  {selectedImageIndex + 1} / {galleryImages.length}
+                </span>
+              )}
             </div>
 
-            <AnimatePresence mode="wait">
-              {viewMode === "image" ? (
-                <motion.div
-                  key="image"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  className="glass-card rounded-3xl aspect-square flex items-center justify-center p-10 relative overflow-hidden"
-                >
-                  <div className="absolute inset-0 opacity-30">
-                    <div className="absolute top-0 left-0 w-48 h-48 rounded-full bg-primary/20 blur-[80px]" />
-                    <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-secondary/20 blur-[80px]" />
-                  </div>
-                  <motion.img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-4/5 h-4/5 object-contain relative z-10"
-                    initial={{ scale: 0.9 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                  />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="3d"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <GlassesViewer3D color={product.colors[selectedColor] || "#1a1a2e"} />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Thumbnail strip */}
+            {galleryImages.length > 1 && (
+              <div className="flex gap-2 justify-center">
+                {galleryImages.map((img, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setSelectedImageIndex(i)}
+                    className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-all duration-200 flex items-center justify-center p-1.5 ${
+                      i === selectedImageIndex
+                        ? "border-primary ring-2 ring-primary/20 bg-card"
+                        : "border-border/50 bg-muted/30 hover:border-border"
+                    }`}
+                  >
+                    <img src={img} alt={`View ${i + 1}`} className="w-full h-full object-contain" />
+                  </button>
+                ))}
+              </div>
+            )}
           </motion.div>
 
           {/* Product Info */}
