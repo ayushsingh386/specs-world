@@ -41,7 +41,7 @@ const Products = () => {
     }
 
     return result;
-  }, [search, category, gender, shape, sortBy]);
+  }, [products, search, category, gender, shape, sortBy]);
 
   const FilterChip = ({ label, value, current, onChange }: { label: string; value: string; current: string; onChange: (v: string) => void }) => (
     <button
