@@ -88,8 +88,8 @@ export default function HomeEyeTest() {
         <Navbar />
         <div className="min-h-screen flex items-center justify-center bg-background pt-20 pb-12">
           <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-center max-w-md mx-auto px-6">
-            <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-              <CheckCircle2 className="w-10 h-10 text-green-600" />
+            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+              <CheckCircle2 className="w-10 h-10 text-primary" />
             </div>
             <h1 className="font-display text-3xl font-bold text-foreground mb-3">Booking Confirmed!</h1>
             <p className="text-muted-foreground mb-2">
