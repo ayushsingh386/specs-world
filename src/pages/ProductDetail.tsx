@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Heart, ShoppingCart, Star, Shield, Eye, Sun, Check, Image, Box } from "lucide-react";
@@ -11,7 +11,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import GlassesViewer3D from "@/components/GlassesViewer3D";
+const GlassesViewer3D = lazy(() => import("@/components/GlassesViewer3D"));
 import ProductReviews from "@/components/ProductReviews";
 
 const ProductDetail = () => {
@@ -168,7 +168,9 @@ const ProductDetail = () => {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <GlassesViewer3D color={product.colors[selectedColor] || "#1a1a2e"} />
+                  <Suspense fallback={<div className="w-full h-full flex items-center justify-center"><div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin" /></div>}>
+                    <GlassesViewer3D color={product.colors[selectedColor] || "#1a1a2e"} />
+                  </Suspense>
                 </motion.div>
               )}
             </AnimatePresence>
