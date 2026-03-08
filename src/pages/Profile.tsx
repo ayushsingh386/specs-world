@@ -86,11 +86,12 @@ const ProfileTab = () => {
   );
 };
 
-/* ── Orders Tab ── */
+/* ── Orders Tab with Delivery Tracking ── */
 const OrdersTab = () => {
   const { user } = useAuth();
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -108,9 +109,18 @@ const OrdersTab = () => {
   const statusColor: Record<string, string> = {
     pending: "bg-amber-100 text-amber-800",
     confirmed: "bg-blue-100 text-blue-800",
+    processing: "bg-purple-100 text-purple-800",
     shipped: "bg-indigo-100 text-indigo-800",
     delivered: "bg-emerald-100 text-emerald-800",
     cancelled: "bg-red-100 text-red-800",
+  };
+
+  const trackingSteps = ["confirmed", "processing", "shipped", "delivered"];
+
+  const getStepIndex = (status: string) => {
+    if (status === "pending") return -1;
+    if (status === "cancelled") return -2;
+    return trackingSteps.indexOf(status);
   };
 
   if (loading) return <div className="text-center py-10 text-muted-foreground">Loading orders...</div>;
@@ -127,38 +137,133 @@ const OrdersTab = () => {
 
   return (
     <div className="space-y-4">
-      {orders.map((order) => (
-        <div key={order.id} className="glass-card rounded-2xl p-5">
-          <div className="flex items-center justify-between mb-3">
-            <div>
-              <p className="text-xs text-muted-foreground">Order #{order.id.slice(0, 8)}</p>
-              <p className="text-xs text-muted-foreground">{new Date(order.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${statusColor[order.status] || "bg-muted text-muted-foreground"}`}>
-                {order.status}
-              </span>
-              <span className="font-display font-bold text-foreground">₹{Number(order.total).toLocaleString()}</span>
-            </div>
+      {orders.map((order) => {
+        const stepIdx = getStepIndex(order.status);
+        const isExpanded = expandedOrder === order.id;
+
+        return (
+          <div key={order.id} className="glass-card rounded-2xl p-5">
+            <button
+              onClick={() => setExpandedOrder(isExpanded ? null : order.id)}
+              className="w-full text-left"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <div>
+                  <p className="text-xs text-muted-foreground font-mono">Order #{order.id.slice(0, 8)}</p>
+                  <p className="text-xs text-muted-foreground">{new Date(order.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${statusColor[order.status] || "bg-muted text-muted-foreground"}`}>
+                    {order.status}
+                  </span>
+                  <span className="font-display font-bold text-foreground">₹{Number(order.total).toLocaleString()}</span>
+                  <ChevronRight className={`w-4 h-4 text-muted-foreground transition-transform ${isExpanded ? "rotate-90" : ""}`} />
+                </div>
+              </div>
+            </button>
+
+            {/* Items */}
+            {order.order_items?.map((item: any) => (
+              <div key={item.id} className="flex items-center gap-3 py-2 border-t border-border/50">
+                <div className="w-12 h-12 rounded-lg bg-muted/50 flex items-center justify-center overflow-hidden">
+                  {item.products?.image_url ? (
+                    <img src={item.products.image_url} alt="" className="w-full h-full object-contain" />
+                  ) : (
+                    <Package className="w-5 h-5 text-muted-foreground" />
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-foreground truncate">{item.products?.name || "Product"}</p>
+                  <p className="text-xs text-muted-foreground">{item.products?.brand} · Qty: {item.quantity}</p>
+                </div>
+                <p className="text-sm font-semibold text-foreground">₹{Number(item.price).toLocaleString()}</p>
+              </div>
+            ))}
+
+            {/* Delivery Tracking */}
+            {isExpanded && order.status !== "cancelled" && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                className="mt-4 pt-4 border-t border-border/50"
+              >
+                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4">Delivery Tracking</p>
+                
+                {/* Progress bar */}
+                <div className="flex items-center gap-1 mb-4">
+                  {trackingSteps.map((s, i) => (
+                    <div key={s} className="flex-1 flex flex-col items-center">
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold mb-1 ${
+                        i <= stepIdx
+                          ? "gradient-bg text-primary-foreground"
+                          : "bg-muted text-muted-foreground"
+                      }`}>
+                        {i <= stepIdx ? "✓" : i + 1}
+                      </div>
+                      <p className={`text-[10px] font-medium capitalize ${i <= stepIdx ? "text-foreground" : "text-muted-foreground"}`}>
+                        {s}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tracking details */}
+                <div className="space-y-2 text-sm">
+                  {order.tracking_number && (
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Tracking #</span>
+                      <span className="font-medium text-foreground font-mono">{order.tracking_number}</span>
+                    </div>
+                  )}
+                  {order.estimated_delivery && (
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Est. Delivery</span>
+                      <span className="font-medium text-foreground">
+                        {new Date(order.estimated_delivery).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                      </span>
+                    </div>
+                  )}
+                  {order.shipped_at && (
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Shipped</span>
+                      <span className="font-medium text-foreground">
+                        {new Date(order.shipped_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                      </span>
+                    </div>
+                  )}
+                  {order.delivered_at && (
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Delivered</span>
+                      <span className="font-medium text-foreground">
+                        {new Date(order.delivered_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                      </span>
+                    </div>
+                  )}
+                  {order.tracking_url && (
+                    <a
+                      href={order.tracking_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-primary text-xs font-semibold hover:underline mt-2"
+                    >
+                      Track on courier website →
+                    </a>
+                  )}
+                  {!order.tracking_number && stepIdx < 2 && (
+                    <p className="text-xs text-muted-foreground italic">Tracking details will be available once shipped.</p>
+                  )}
+                </div>
+              </motion.div>
+            )}
+
+            {isExpanded && order.status === "cancelled" && (
+              <div className="mt-4 pt-4 border-t border-border/50">
+                <p className="text-sm text-destructive font-medium">This order was cancelled.</p>
+              </div>
+            )}
           </div>
-          {order.order_items?.map((item: any) => (
-            <div key={item.id} className="flex items-center gap-3 py-2 border-t border-border/50">
-              <div className="w-12 h-12 rounded-lg bg-muted/50 flex items-center justify-center overflow-hidden">
-                {item.products?.image_url ? (
-                  <img src={item.products.image_url} alt="" className="w-full h-full object-contain" />
-                ) : (
-                  <Package className="w-5 h-5 text-muted-foreground" />
-                )}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-foreground truncate">{item.products?.name || "Product"}</p>
-                <p className="text-xs text-muted-foreground">{item.products?.brand} · Qty: {item.quantity}</p>
-              </div>
-              <p className="text-sm font-semibold text-foreground">₹{Number(item.price).toLocaleString()}</p>
-            </div>
-          ))}
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };

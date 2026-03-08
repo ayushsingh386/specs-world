@@ -24,6 +24,10 @@ const Profile = lazy(() => import("./pages/Profile"));
 const HomeEyeTest = lazy(() => import("./pages/HomeEyeTest"));
 const StoreLocator = lazy(() => import("./pages/StoreLocator"));
 const OnlineEyeTest = lazy(() => import("./pages/OnlineEyeTest"));
+const Admin = lazy(() => import("./pages/Admin"));
+const AboutUs = lazy(() => import("./pages/AboutUs"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
+const FAQ = lazy(() => import("./pages/FAQ"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -71,6 +75,10 @@ const App = () => (
                   <Route path="/home-eye-test" element={<HomeEyeTest />} />
                   <Route path="/store-locator" element={<StoreLocator />} />
                   <Route path="/online-eye-test" element={<OnlineEyeTest />} />
+                  <Route path="/admin" element={<Admin />} />
+                  <Route path="/about" element={<AboutUs />} />
+                  <Route path="/contact" element={<ContactUs />} />
+                  <Route path="/faq" element={<FAQ />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

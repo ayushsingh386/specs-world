@@ -39,10 +39,11 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-primary-foreground mb-4">Company</h4>
             <ul className="space-y-2">
-              <li><Link to="/" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">About</Link></li>
-              <li><Link to="/" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Contact</Link></li>
-              <li><Link to="/" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Terms of Service</Link></li>
+              <li><Link to="/about" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">About Us</Link></li>
+              <li><Link to="/contact" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Contact Us</Link></li>
+              <li><Link to="/faq" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">FAQ</Link></li>
+              <li><Link to="/home-eye-test" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Eye Care</Link></li>
+              <li><Link to="/store-locator" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Store Locator</Link></li>
             </ul>
           </div>
         </div>
