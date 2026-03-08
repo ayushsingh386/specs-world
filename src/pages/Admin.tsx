@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   Package, Calendar, BarChart3, Users, ShoppingBag, Eye, Truck, 
-  Search, ChevronDown, Check, X, Edit2, ExternalLink, RefreshCw
+  Search, ChevronDown, Check, X, Edit2, ExternalLink, RefreshCw,
+  Plus, Upload, Trash2, Image as ImageIcon
 } from "lucide-react";
 import { useAdmin } from "@/hooks/useAdmin";
 import { useAuth } from "@/contexts/AuthContext";
