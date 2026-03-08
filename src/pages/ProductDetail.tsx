@@ -11,7 +11,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import GlassesViewer3D from "@/components/GlassesViewer3D";
+const GlassesViewer3D = lazy(() => import("@/components/GlassesViewer3D"));
 import ProductReviews from "@/components/ProductReviews";
 
 const ProductDetail = () => {
