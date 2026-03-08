@@ -2,6 +2,9 @@ import { motion } from "framer-motion";
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Product } from "@/data/products";
+import { useCart } from "@/contexts/CartContext";
+import { useWishlist } from "@/contexts/WishlistContext";
+import { toast } from "sonner";
 
 interface ProductCardProps {
   product: Product;
@@ -10,6 +13,21 @@ interface ProductCardProps {
 
 const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
   const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+  const { addToCart } = useCart();
+  const { toggleWishlist, isInWishlist } = useWishlist();
+  const wishlisted = isInWishlist(product.id);
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    addToCart(product);
+    toast.success(`${product.name} added to cart`);
+  };
+
+  const handleToggleWishlist = (e: React.MouseEvent) => {
+    e.preventDefault();
+    toggleWishlist(product);
+    toast.success(wishlisted ? `Removed from wishlist` : `${product.name} added to wishlist`);
+  };
 
   return (
     <motion.div
@@ -51,13 +69,15 @@ const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
             {/* Quick actions */}
             <div className="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <button
-                onClick={(e) => { e.preventDefault(); }}
-                className="p-2 rounded-xl glass-card text-foreground/70 hover:text-destructive transition-colors"
+                onClick={handleToggleWishlist}
+                className={`p-2 rounded-xl glass-card transition-colors ${
+                  wishlisted ? "text-destructive" : "text-foreground/70 hover:text-destructive"
+                }`}
               >
-                <Heart className="w-4 h-4" />
+                <Heart className={`w-4 h-4 ${wishlisted ? "fill-current" : ""}`} />
               </button>
               <button
-                onClick={(e) => { e.preventDefault(); }}
+                onClick={handleAddToCart}
                 className="p-2 rounded-xl glass-card text-foreground/70 hover:text-primary transition-colors"
               >
                 <ShoppingCart className="w-4 h-4" />
