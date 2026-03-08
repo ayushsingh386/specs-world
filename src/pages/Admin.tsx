@@ -13,6 +13,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import AdminProductGallery from "@/components/AdminProductGallery";
 
 type Tab = "dashboard" | "orders" | "bookings" | "products" | "customers";
 
