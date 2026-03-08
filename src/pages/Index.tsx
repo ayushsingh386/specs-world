@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState, useEffect, useRef } from "react";
+import { Suspense, lazy, useState, useEffect, useRef, useCallback } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, ChevronRight, Sparkles, Eye, Home, Smartphone, Star } from "lucide-react";
 import { Link } from "react-router-dom";
