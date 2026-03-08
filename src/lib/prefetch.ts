@@ -11,6 +11,7 @@ const routeModules: Record<string, () => Promise<unknown>> = {
   "/checkout": () => import("@/pages/Checkout"),
   "/login": () => import("@/pages/Login"),
   "/signup": () => import("@/pages/Signup"),
+  "/profile": () => import("@/pages/Profile"),
 };
 
 const prefetched = new Set<string>();
