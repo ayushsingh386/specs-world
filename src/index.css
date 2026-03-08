@@ -183,8 +183,8 @@
   }
 
   .footer-gradient {
-    background: linear-gradient(160deg, hsl(30 8% 10%), hsl(25 6% 7%), hsl(28 5% 9%));
-    border-top: 1px solid hsla(35, 8%, 40%, 0.15);
+    background: linear-gradient(160deg, hsl(222 47% 10%), hsl(224 47% 7%), hsl(220 45% 9%));
+    border-top: 1px solid hsla(217, 60%, 40%, 0.15);
   }
 
   .gradient-text {
