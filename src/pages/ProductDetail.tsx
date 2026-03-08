@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Heart, ShoppingCart, Star, Shield, Eye, Sun, Check, Image, Box } from "lucide-react";
+import { ArrowLeft, Heart, ShoppingCart, Star, Shield, Eye, Sun, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useProduct, useProducts } from "@/hooks/useProducts";
 import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
