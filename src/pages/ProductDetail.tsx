@@ -30,7 +30,7 @@ const ProductDetail = () => {
   }
 
   const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
-  const related = products.filter((p) => p.id !== product.id && p.category === product.category).slice(0, 3);
+  const related = allProducts.filter((p) => p.id !== product.id && p.category === product.category).slice(0, 3);
 
   const toggleLens = (lens: string) => {
     setSelectedLens((prev) => prev.includes(lens) ? prev.filter((l) => l !== lens) : [...prev, lens]);
