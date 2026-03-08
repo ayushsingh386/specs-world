@@ -519,7 +519,7 @@ const Index = () => {
         </section>
 
         {/* TESTIMONIALS */}
-        <section className="py-12 container mx-auto px-4">
+        <section className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <div className="text-center mb-10">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">What Customers Say</h2>
