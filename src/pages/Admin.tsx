@@ -692,6 +692,13 @@ const ProductsTab = () => {
               Cancel
             </Button>
           </div>
+
+          {/* Gallery images (only for existing products) */}
+          {editingId && (
+            <div className="pt-4 border-t border-border/50">
+              <AdminProductGallery productId={editingId} />
+            </div>
+          )}
         </motion.div>
       )}
 
