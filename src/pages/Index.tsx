@@ -475,7 +475,7 @@ const Index = () => {
         </section>
 
         {/* FREE EYE CHECK UP */}
-        <section className="py-12 container mx-auto px-4">
+        <section className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">
               Get a FREE Eye Check Up
