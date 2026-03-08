@@ -37,7 +37,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 
-const Scene3D = lazy(() => import("@/components/Scene3D"));
+
 
 /* ─── Hero Slides ─── */
 const heroSlides = [
