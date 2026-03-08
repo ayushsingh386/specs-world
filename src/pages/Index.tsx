@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 import heroBg from "@/assets/hero-bg.jpg";
 import { categories } from "@/data/products";
 import { useProducts } from "@/hooks/useProducts";
