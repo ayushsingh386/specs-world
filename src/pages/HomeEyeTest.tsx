@@ -18,14 +18,14 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import heroImg from "@/assets/home-eye-test.jpg";
-import eyeTestCompImg from "@/assets/eye-test-comprehensive.jpg";
-import eyeTestRetinaImg from "@/assets/eye-test-retina.jpg";
-import eyeTestKidsImg from "@/assets/eye-test-kids.jpg";
+import storeVisitImg from "@/assets/service-store-visit.jpg";
+import homeTestImg from "@/assets/service-home-test.jpg";
+import onlineTestImg from "@/assets/service-online-test.jpg";
 
 const eyeTestTypes = [
-  { img: eyeTestCompImg, title: "Comprehensive Eye Test", desc: "Complete vision assessment including refraction, eye pressure & health screening for adults.", color: "from-primary/20 to-primary/5" },
-  { img: eyeTestRetinaImg, title: "Digital Retina Screening", desc: "Advanced digital imaging to detect early signs of diabetic retinopathy & macular degeneration.", color: "from-accent/20 to-accent/5" },
-  { img: eyeTestKidsImg, title: "Kids Eye Checkup", desc: "Gentle, fun eye exams designed for children — catching vision issues early for better development.", color: "from-secondary/20 to-secondary/5" },
+  { img: storeVisitImg, title: "Visit Nearest Store", desc: "Walk into any VisionX store for a free comprehensive eye test with advanced equipment and expert opticians.", color: "from-primary/20 to-primary/5", link: "/store-locator" },
+  { img: homeTestImg, title: "Schedule At Home", desc: "Book a certified optometrist to visit your home for a thorough eye checkup — absolutely free.", color: "from-accent/20 to-accent/5", link: "/home-eye-test" },
+  { img: onlineTestImg, title: "Take Online Test", desc: "Quick 6-question vision assessment with AI risk analysis and free video consultation with a doctor.", color: "from-secondary/20 to-secondary/5", link: "/online-eye-test" },
 ];
 
 const timeSlots = [
