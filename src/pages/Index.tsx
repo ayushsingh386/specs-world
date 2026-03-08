@@ -415,7 +415,7 @@ const Index = () => {
         </section>
 
         {/* VIRTUAL TRY-ON PROMO */}
-        <section className="py-12">
+        <section className="py-12 cv-auto">
           <div className="container mx-auto px-4">
             <ScrollReveal direction="scale">
               <div className="rounded-3xl overflow-hidden relative" style={{ background: "var(--gradient-dark)" }}>
