@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Heart, ShoppingCart, Star, Shield, Eye, Sun, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useProduct, useProducts } from "@/hooks/useProducts";
+import { useProductImages } from "@/hooks/useProductImages";
 import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import ProductCard from "@/components/ProductCard";
@@ -16,6 +17,7 @@ import ProductReviews from "@/components/ProductReviews";
 const ProductDetail = () => {
   const { id } = useParams();
   const { data: product, isLoading } = useProduct(id);
+  const { data: galleryData = [] } = useProductImages(id);
   const { data: allProducts = [] } = useProducts();
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
@@ -26,9 +28,11 @@ const ProductDetail = () => {
 
   const wishlisted = product ? isInWishlist(product.id) : false;
 
-  // Build gallery: main image + simulated angles using the same image
+  // Build gallery: use uploaded gallery images if available, fallback to main image
   const galleryImages = product
-    ? [product.image, product.image, product.image, product.image]
+    ? galleryData.length > 0
+      ? galleryData.map((img) => img.image_url)
+      : [product.image]
     : [];
 
   if (isLoading) {

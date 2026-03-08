@@ -13,6 +13,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import AdminProductGallery from "@/components/AdminProductGallery";
 
 type Tab = "dashboard" | "orders" | "bookings" | "products" | "customers";
 
@@ -691,6 +692,13 @@ const ProductsTab = () => {
               Cancel
             </Button>
           </div>
+
+          {/* Gallery images (only for existing products) */}
+          {editingId && (
+            <div className="pt-4 border-t border-border/50">
+              <AdminProductGallery productId={editingId} />
+            </div>
+          )}
         </motion.div>
       )}
 
