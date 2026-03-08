@@ -18,6 +18,8 @@ const Products = () => {
   const [sortBy, setSortBy] = useState("popular");
   const [showFilters, setShowFilters] = useState(false);
 
+  const { data: products = [], isLoading } = useProducts();
+
   const filtered = useMemo(() => {
     let result = [...products];
 
