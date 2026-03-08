@@ -153,7 +153,7 @@
     background: var(--gradient-glass);
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid hsla(35, 8%, 80%, 0.35);
+    border: 1px solid hsla(217, 60%, 80%, 0.35);
     box-shadow: var(--shadow-glass);
   }
 
@@ -163,23 +163,23 @@
   .glass-card-hover:hover {
     box-shadow: var(--shadow-elevated);
     transform: translateY(-4px);
-    border-color: hsla(30, 6%, 25%, 0.25);
+    border-color: hsla(217, 91%, 50%, 0.25);
   }
 
   .glass-dark {
-    background: linear-gradient(135deg, hsl(30 8% 10%), hsl(25 6% 8%), hsl(28 7% 11%));
+    background: linear-gradient(135deg, hsl(222 47% 10%), hsl(224 47% 8%), hsl(220 45% 11%));
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid hsla(35, 8%, 40%, 0.15);
-    box-shadow: 0 8px 32px hsla(30, 10%, 10%, 0.15);
+    border: 1px solid hsla(217, 60%, 40%, 0.15);
+    box-shadow: 0 8px 32px hsla(217, 50%, 10%, 0.15);
   }
 
   .navbar-gradient {
-    background: linear-gradient(135deg, hsl(30 8% 12%), hsl(25 6% 10%), hsl(28 5% 14%));
+    background: linear-gradient(135deg, hsl(222 47% 12%), hsl(224 47% 10%), hsl(220 45% 14%));
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid hsla(35, 8%, 40%, 0.2);
-    box-shadow: 0 4px 30px hsla(30, 10%, 10%, 0.15);
+    border-bottom: 1px solid hsla(217, 60%, 40%, 0.2);
+    box-shadow: 0 4px 30px hsla(217, 50%, 10%, 0.15);
   }
 
   .footer-gradient {
