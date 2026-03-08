@@ -153,6 +153,33 @@ export default function HomeEyeTest() {
           </div>
         </section>
 
+        {/* Eye Test Types */}
+        <section className="container mx-auto px-4 py-16">
+          <h2 className="font-display text-2xl lg:text-3xl font-bold text-foreground text-center mb-3">Types of Eye Tests We Offer</h2>
+          <p className="text-muted-foreground text-center mb-10 max-w-lg mx-auto">Our certified optometrists bring hospital-grade equipment right to your doorstep</p>
+          <div className="grid md:grid-cols-3 gap-6">
+            {eyeTestTypes.map((t, i) => (
+              <motion.div
+                key={t.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15, duration: 0.5 }}
+                className="group rounded-2xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-all duration-300"
+              >
+                <div className="relative h-52 overflow-hidden">
+                  <img src={t.img} alt={t.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${t.color} opacity-60`} />
+                </div>
+                <div className="p-5">
+                  <h3 className="font-display font-semibold text-lg text-foreground mb-2">{t.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{t.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
         {/* Booking Form */}
         <section className="container mx-auto px-4 pb-20">
           <div className="max-w-2xl mx-auto">
