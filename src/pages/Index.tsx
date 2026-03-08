@@ -451,7 +451,7 @@ const Index = () => {
         </section>
 
         {/* NEW ARRIVALS */}
-        <section className="py-12 container mx-auto px-4">
+        <section className="py-12 container mx-auto px-4 cv-auto">
           <ScrollReveal>
             <div className="flex items-center justify-between mb-8">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">New Arrivals</h2>
