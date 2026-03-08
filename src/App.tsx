@@ -22,6 +22,8 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Profile = lazy(() => import("./pages/Profile"));
 const HomeEyeTest = lazy(() => import("./pages/HomeEyeTest"));
+const StoreLocator = lazy(() => import("./pages/StoreLocator"));
+const OnlineEyeTest = lazy(() => import("./pages/OnlineEyeTest"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
