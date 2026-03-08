@@ -454,6 +454,7 @@ const ProductsTab = () => {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState({ ...emptyForm });
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -470,12 +471,72 @@ const ProductsTab = () => {
 
   useEffect(() => { fetchProducts(); }, []);
 
+  const resetForm = () => {
+    setForm({ ...emptyForm });
+    setImageFile(null);
+    setImagePreview(null);
+    setEditingId(null);
+    setShowForm(false);
+  };
+
+  const startEdit = (p: any) => {
+    setEditingId(p.id);
+    setForm({
+      name: p.name || "",
+      brand: p.brand || "",
+      price: String(p.price || ""),
+      original_price: p.original_price ? String(p.original_price) : "",
+      category: p.category || "computer",
+      gender: p.gender || "unisex",
+      frame_shape: p.frame_shape || "rectangular",
+      description: p.description || "",
+      colors: (p.colors || []).join(", "),
+      lens_options: (p.lens_options || []).join(", "),
+      best_seller: p.best_seller || false,
+      is_new: p.is_new || false,
+    });
+    setImageFile(null);
+    setImagePreview(p.image_url || null);
+    setShowForm(true);
+  };
+
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setImageFile(file);
     setImagePreview(URL.createObjectURL(file));
   };
+
+  const uploadImage = async (): Promise<string | null> => {
+    if (!imageFile) return null;
+    const ext = imageFile.name.split(".").pop();
+    const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const { error: uploadErr } = await supabase.storage
+      .from("product-images")
+      .upload(path, imageFile, { cacheControl: "3600", upsert: false });
+    if (uploadErr) {
+      toast.error("Image upload failed: " + uploadErr.message);
+      return "ERROR";
+    }
+    const { data: urlData } = supabase.storage.from("product-images").getPublicUrl(path);
+    return urlData.publicUrl;
+  };
+
+  const buildPayload = (imageUrl: string | null) => ({
+    name: form.name,
+    brand: form.brand,
+    price: Number(form.price),
+    original_price: form.original_price ? Number(form.original_price) : null,
+    category: form.category,
+    gender: form.gender,
+    frame_shape: form.frame_shape,
+    description: form.description || null,
+    colors: form.colors ? form.colors.split(",").map((c) => c.trim()) : [],
+    lens_options: form.lens_options ? form.lens_options.split(",").map((l) => l.trim()) : [],
+    best_seller: form.best_seller,
+    is_new: form.is_new,
+    ...(imageUrl ? { image_url: imageUrl } : {}),
+  });
 
   const handleSubmit = async () => {
     if (!form.name || !form.brand || !form.price) {
@@ -484,49 +545,20 @@ const ProductsTab = () => {
     }
     setSubmitting(true);
 
-    let imageUrl: string | null = null;
+    const imageUrl = await uploadImage();
+    if (imageUrl === "ERROR") { setSubmitting(false); return; }
 
-    // Upload image to storage
-    if (imageFile) {
-      const ext = imageFile.name.split(".").pop();
-      const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-      const { error: uploadErr } = await supabase.storage
-        .from("product-images")
-        .upload(path, imageFile, { cacheControl: "3600", upsert: false });
-      if (uploadErr) {
-        toast.error("Image upload failed: " + uploadErr.message);
-        setSubmitting(false);
-        return;
-      }
-      const { data: urlData } = supabase.storage.from("product-images").getPublicUrl(path);
-      imageUrl = urlData.publicUrl;
-    }
-
-    const { error } = await supabase.from("products").insert({
-      name: form.name,
-      brand: form.brand,
-      price: Number(form.price),
-      original_price: form.original_price ? Number(form.original_price) : null,
-      category: form.category,
-      gender: form.gender,
-      frame_shape: form.frame_shape,
-      description: form.description || null,
-      colors: form.colors ? form.colors.split(",").map((c) => c.trim()) : [],
-      lens_options: form.lens_options ? form.lens_options.split(",").map((l) => l.trim()) : [],
-      best_seller: form.best_seller,
-      is_new: form.is_new,
-      image_url: imageUrl,
-    });
-
-    if (error) {
-      toast.error("Failed to add product: " + error.message);
+    if (editingId) {
+      // Update existing
+      const { error } = await supabase.from("products").update(buildPayload(imageUrl)).eq("id", editingId);
+      if (error) { toast.error("Update failed: " + error.message); }
+      else { toast.success("Product updated!"); resetForm(); fetchProducts(); }
     } else {
-      toast.success("Product added!");
-      setForm({ ...emptyForm });
-      setImageFile(null);
-      setImagePreview(null);
-      setShowForm(false);
-      fetchProducts();
+      // Insert new — image_url required for new if uploaded, else null
+      const payload = { ...buildPayload(imageUrl), image_url: imageUrl };
+      const { error } = await supabase.from("products").insert(payload);
+      if (error) { toast.error("Failed to add product: " + error.message); }
+      else { toast.success("Product added!"); resetForm(); fetchProducts(); }
     }
     setSubmitting(false);
   };
@@ -536,6 +568,7 @@ const ProductsTab = () => {
     const { error } = await supabase.from("products").delete().eq("id", id);
     if (error) { toast.error("Delete failed"); return; }
     toast.success("Product deleted");
+    if (editingId === id) resetForm();
     fetchProducts();
   };
 
@@ -552,20 +585,22 @@ const ProductsTab = () => {
           <Button variant="outline" size="sm" onClick={fetchProducts} className="rounded-xl">
             <RefreshCw className="w-4 h-4" />
           </Button>
-          <Button size="sm" className="rounded-xl gradient-bg text-primary-foreground border-0" onClick={() => setShowForm(!showForm)}>
+          <Button size="sm" className="rounded-xl gradient-bg text-primary-foreground border-0" onClick={() => { resetForm(); setShowForm(true); }}>
             <Plus className="w-4 h-4 mr-1" /> Add Product
           </Button>
         </div>
       </div>
 
-      {/* ── Add Product Form ── */}
+      {/* ── Add / Edit Product Form ── */}
       {showForm && (
         <motion.div
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           className="glass-card rounded-2xl p-6 space-y-4"
         >
-          <h3 className="font-display font-bold text-foreground text-lg">New Product</h3>
+          <h3 className="font-display font-bold text-foreground text-lg">
+            {editingId ? "Edit Product" : "New Product"}
+          </h3>
 
           {/* Image upload */}
           <div>
@@ -650,9 +685,9 @@ const ProductsTab = () => {
 
           <div className="flex gap-2">
             <Button className="rounded-xl gradient-bg text-primary-foreground border-0" onClick={handleSubmit} disabled={submitting}>
-              {submitting ? "Adding..." : "Add Product"}
+              {submitting ? (editingId ? "Saving..." : "Adding...") : (editingId ? "Save Changes" : "Add Product")}
             </Button>
-            <Button variant="outline" className="rounded-xl" onClick={() => { setShowForm(false); setForm({ ...emptyForm }); setImageFile(null); setImagePreview(null); }}>
+            <Button variant="outline" className="rounded-xl" onClick={resetForm}>
               Cancel
             </Button>
           </div>
@@ -662,7 +697,7 @@ const ProductsTab = () => {
       {/* ── Product Grid ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {products.map((p) => (
-          <div key={p.id} className="glass-card rounded-2xl p-4">
+          <div key={p.id} className={`glass-card rounded-2xl p-4 transition-all ${editingId === p.id ? "ring-2 ring-primary" : ""}`}>
             <div className="flex items-start gap-3">
               <div className="w-16 h-16 rounded-lg bg-muted/50 flex items-center justify-center overflow-hidden flex-shrink-0">
                 {p.image_url ? (
@@ -685,9 +720,14 @@ const ProductsTab = () => {
                   {p.is_new && <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">NEW</span>}
                 </div>
               </div>
-              <button onClick={() => handleDelete(p.id)} className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors" title="Delete product">
-                <Trash2 className="w-4 h-4" />
-              </button>
+              <div className="flex flex-col gap-1">
+                <button onClick={() => startEdit(p)} className="p-1.5 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-primary transition-colors" title="Edit product">
+                  <Edit2 className="w-4 h-4" />
+                </button>
+                <button onClick={() => handleDelete(p.id)} className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors" title="Delete product">
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
         ))}
