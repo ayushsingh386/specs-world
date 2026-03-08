@@ -134,9 +134,11 @@ const Cart = () => {
                   </div>
                 </div>
 
-                <Button className="w-full rounded-xl gradient-bg text-primary-foreground border-0 font-display font-semibold glow h-12">
-                  Proceed to Checkout
-                </Button>
+                <Link to="/checkout">
+                  <Button className="w-full rounded-xl gradient-bg text-primary-foreground border-0 font-display font-semibold glow h-12">
+                    Proceed to Checkout
+                  </Button>
+                </Link>
 
                 <p className="text-[10px] text-muted-foreground text-center mt-3">
                   🔒 Secure checkout • Free returns within 14 days
