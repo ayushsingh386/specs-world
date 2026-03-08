@@ -153,29 +153,33 @@ export default function HomeEyeTest() {
           </div>
         </section>
 
-        {/* Eye Test Types */}
+        {/* Eye Care Services */}
         <section className="container mx-auto px-4 py-16">
-          <h2 className="font-display text-2xl lg:text-3xl font-bold text-foreground text-center mb-3">Types of Eye Tests We Offer</h2>
-          <p className="text-muted-foreground text-center mb-10 max-w-lg mx-auto">Our certified optometrists bring hospital-grade equipment right to your doorstep</p>
+          <h2 className="font-display text-2xl lg:text-3xl font-bold text-foreground text-center mb-3">Choose Your Eye Care Experience</h2>
+          <p className="text-muted-foreground text-center mb-10 max-w-lg mx-auto">Three convenient ways to get your eyes tested — pick what suits you best</p>
           <div className="grid md:grid-cols-3 gap-6">
             {eyeTestTypes.map((t, i) => (
-              <motion.div
+              <motion.a
                 key={t.title}
+                href={t.link}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15, duration: 0.5 }}
-                className="group rounded-2xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-all duration-300"
+                className="group rounded-2xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer block"
               >
                 <div className="relative h-52 overflow-hidden">
                   <img src={t.img} alt={t.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                   <div className={`absolute inset-0 bg-gradient-to-t ${t.color} opacity-60`} />
                 </div>
                 <div className="p-5">
-                  <h3 className="font-display font-semibold text-lg text-foreground mb-2">{t.title}</h3>
+                  <h3 className="font-display font-semibold text-lg text-foreground mb-2 group-hover:text-primary transition-colors">{t.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{t.desc}</p>
+                  <span className="inline-flex items-center gap-1 text-sm text-primary font-semibold mt-3 group-hover:gap-2 transition-all">
+                    Get Started <ArrowRight className="w-4 h-4" />
+                  </span>
                 </div>
-              </motion.div>
+              </motion.a>
             ))}
           </div>
         </section>
