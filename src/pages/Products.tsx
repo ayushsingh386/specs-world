@@ -417,7 +417,7 @@ const Products = () => {
                     </ScrollArea>
 
                     {/* Mobile sort */}
-                    <div className="p-4 border-t border-border space-y-3">
+                    <div className="p-4 border-t border-border/30 space-y-3">
                       <div>
                         <p className="text-xs text-muted-foreground font-medium mb-1.5">Sort By</p>
                         <select
