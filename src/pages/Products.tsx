@@ -392,7 +392,7 @@ const Products = () => {
                     className="fixed left-0 top-0 bottom-0 w-80 max-w-[85vw] glass-dark z-50 lg:hidden flex flex-col"
                   >
                     <div className="flex items-center justify-between p-4 border-b border-border/30">
-                      <h2 className="font-display font-bold text-lg text-foreground">Filters</h2>
+                      <h2 className="font-display font-bold text-lg text-primary-foreground">Filters</h2>
                       <button onClick={() => setMobileFiltersOpen(false)}>
                         <X className="w-5 h-5 text-muted-foreground" />
                       </button>
