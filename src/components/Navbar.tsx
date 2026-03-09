@@ -121,7 +121,7 @@ const Navbar = () => {
                   </div>
                 </button>
               </DropdownMenuTrigger>
-               <DropdownMenuContent align="end" className="w-48 glass-dropdown">
+               <DropdownMenuContent align="end" className="w-48">
                 <div className="px-2 py-1.5 border-b border-primary/20">
                    <p className="text-sm font-medium text-foreground truncate">
                      {user.user_metadata?.full_name || "User"}
