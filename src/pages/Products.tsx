@@ -476,11 +476,11 @@ const Products = () => {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20">
+                <div className="text-center py-20 glass-card rounded-2xl">
                   <p className="text-5xl mb-4">🔍</p>
                   <p className="font-display font-bold text-foreground text-xl mb-1">No frames found</p>
                   <p className="text-muted-foreground text-sm">Try adjusting your filters or search query</p>
-                  <button onClick={clearAllFilters} className="mt-4 px-6 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors">
+                  <button onClick={clearAllFilters} className="mt-4 px-6 py-2 rounded-lg gradient-bg text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity">
                     Clear All Filters
                   </button>
                 </div>
