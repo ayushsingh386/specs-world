@@ -173,11 +173,11 @@
   }
 
   .navbar-gradient {
-    background: linear-gradient(135deg, hsl(220 40% 12%), hsl(225 35% 10%), hsl(217 30% 14%));
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid hsla(217, 50%, 40%, 0.2);
-    box-shadow: 0 4px 30px hsla(217, 50%, 10%, 0.15);
+    background: linear-gradient(135deg, hsl(220 40% 12% / 0.95), hsl(225 35% 10% / 0.95), hsl(217 30% 14% / 0.95));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsla(217, 50%, 40%, 0.25);
+    box-shadow: 0 8px 32px hsla(217, 50%, 10%, 0.25), 0 2px 8px hsla(217, 50%, 10%, 0.15);
   }
 
   .footer-gradient {
