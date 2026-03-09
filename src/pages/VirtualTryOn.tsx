@@ -602,15 +602,15 @@ const VirtualTryOn = () => {
 
                 {/* Shape label + actions */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <div className="glass-card rounded-xl px-4 py-2.5 backdrop-blur-md">
-                    <p className="text-sm font-display font-semibold text-primary-foreground">{currentShape.label}</p>
-                    <p className="text-xs text-primary-foreground/60">Frame Shape</p>
+                  <div className="bg-background/80 backdrop-blur-md rounded-xl px-4 py-2.5 border border-border">
+                    <p className="text-sm font-display font-semibold text-foreground">{currentShape.label}</p>
+                    <p className="text-xs text-muted-foreground">Frame Shape</p>
                   </div>
                   <div className="flex gap-2">
-                    <Button onClick={takeScreenshot} variant="outline" size="sm" className="rounded-xl glass-card border-border text-primary-foreground hover:bg-primary/20 h-10">
-                      <Download className="w-4 h-4" />
+                    <Button onClick={takeScreenshot} variant="outline" size="sm" className="rounded-xl bg-background/80 backdrop-blur-md border-border text-foreground hover:bg-accent h-10">
+                      <Download className="w-4 h-4 mr-1" /> Download
                     </Button>
-                    <Button onClick={retake} variant="outline" size="sm" className="rounded-xl glass-card border-border text-primary-foreground hover:bg-primary/20 h-10">
+                    <Button onClick={retake} variant="outline" size="sm" className="rounded-xl bg-background/80 backdrop-blur-md border-border text-foreground hover:bg-accent h-10">
                       <RefreshCw className="w-4 h-4 mr-1" /> Retake
                     </Button>
                   </div>
