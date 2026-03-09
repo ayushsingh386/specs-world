@@ -22,7 +22,7 @@ const FilterSection = ({
   onToggle: () => void;
   children: React.ReactNode;
 }) => (
-  <div className="border-b border-border/60 last:border-b-0">
+  <div className="border-b border-border/30 last:border-b-0">
     <button
       onClick={onToggle}
       className="flex items-center justify-between w-full py-3.5 px-1 text-sm font-semibold text-foreground hover:text-primary transition-colors"
