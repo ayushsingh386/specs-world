@@ -121,28 +121,27 @@ const Navbar = () => {
                   </div>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 glass-dropdown">
-                <div className="px-2 py-1.5">
-                  <p className="text-sm font-medium text-foreground truncate">
-                    {user.user_metadata?.full_name || "User"}
-                  </p>
-                  <p className="text-xs text-muted-foreground truncate">{user.email}</p>
-                </div>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => navigate("/profile")}>
-                  <User className="w-4 h-4 mr-2" /> My Account
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate("/wishlist")}>
-                  <Heart className="w-4 h-4 mr-2" /> Wishlist
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate("/cart")}>
-                  <ShoppingCart className="w-4 h-4 mr-2" /> Cart
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleSignOut} className="text-destructive">
-                  <LogOut className="w-4 h-4 mr-2" /> Sign Out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
+               <DropdownMenuContent align="end" className="w-48 glass-dropdown">
+                <div className="px-2 py-1.5 border-b border-primary/20">
+                   <p className="text-sm font-medium text-foreground truncate">
+                     {user.user_metadata?.full_name || "User"}
+                   </p>
+                   <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                 </div>
+                 <DropdownMenuItem onClick={() => navigate("/profile")} className="hover:bg-primary/10 focus:bg-primary/10 transition-colors">
+                   <User className="w-4 h-4 mr-2" /> My Account
+                 </DropdownMenuItem>
+                 <DropdownMenuItem onClick={() => navigate("/wishlist")} className="hover:bg-primary/10 focus:bg-primary/10 transition-colors">
+                   <Heart className="w-4 h-4 mr-2" /> Wishlist
+                 </DropdownMenuItem>
+                 <DropdownMenuItem onClick={() => navigate("/cart")} className="hover:bg-primary/10 focus:bg-primary/10 transition-colors">
+                   <ShoppingCart className="w-4 h-4 mr-2" /> Cart
+                 </DropdownMenuItem>
+                 <DropdownMenuSeparator className="bg-primary/10" />
+                 <DropdownMenuItem onClick={handleSignOut} className="text-destructive hover:bg-destructive/10 focus:bg-destructive/10 transition-colors">
+                   <LogOut className="w-4 h-4 mr-2" /> Sign Out
+                 </DropdownMenuItem>
+               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <Link
