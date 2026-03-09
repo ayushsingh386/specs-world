@@ -161,13 +161,13 @@ const HeroCarousel = () => {
 
       <button
         onClick={() => setCurrent((p) => (p - 1 + heroSlides.length) % heroSlides.length)}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-background/20 backdrop-blur-sm flex items-center justify-center text-primary-foreground hover:bg-background/40 transition-colors"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full glass-button flex items-center justify-center text-primary-foreground hover:scale-105 transition-transform"
       >
         <ArrowLeft className="w-5 h-5" />
       </button>
       <button
         onClick={() => setCurrent((p) => (p + 1) % heroSlides.length)}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-background/20 backdrop-blur-sm flex items-center justify-center text-primary-foreground hover:bg-background/40 transition-colors"
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full glass-button flex items-center justify-center text-primary-foreground hover:scale-105 transition-transform"
       >
         <ArrowRight className="w-5 h-5" />
       </button>
@@ -236,7 +236,7 @@ const Index = () => {
                 <Link key={cat.id} to={cat.link} className="flex flex-col items-center gap-2 min-w-[80px] group">
                   <motion.div
                     whileHover={{ scale: 1.1 }}
-                    className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-muted flex items-center justify-center text-2xl md:text-3xl group-hover:bg-primary/10 transition-colors"
+                    className="w-16 h-16 md:w-20 md:h-20 rounded-full glass-card flex items-center justify-center text-2xl md:text-3xl group-hover:border-primary/30 transition-all"
                   >
                     {cat.icon}
                   </motion.div>
@@ -286,7 +286,7 @@ const Index = () => {
                 >
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-muted/50 group-hover:ring-2 ring-primary/40 transition-all"
+                    className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden glass-card group-hover:border-primary/40 transition-all"
                   >
                     <OptimizedImage
                       src={shape.image}
@@ -401,7 +401,7 @@ const Index = () => {
                             </h3>
                             <p className="text-primary-foreground/70 text-sm">{brand.tagline}</p>
                           </div>
-                          <span className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-foreground/20 text-primary-foreground text-xs font-medium backdrop-blur-sm group-hover:bg-primary-foreground/30 transition-colors">
+                          <span className="flex items-center gap-1 px-3 py-1.5 rounded-full glass-badge text-primary-foreground text-xs font-medium group-hover:border-primary/30 transition-all">
                             Shop <ChevronRight className="w-3 h-3" />
                           </span>
                         </div>
@@ -507,7 +507,7 @@ const Index = () => {
                         <h3 className="font-display font-bold text-foreground">{item.title}</h3>
                         <p className="text-sm text-muted-foreground">{item.subtitle}</p>
                       </div>
-                      <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                      <div className="w-10 h-10 rounded-full glass-card flex items-center justify-center group-hover:border-primary/30 transition-all">
                         <ArrowRight className="w-4 h-4 text-foreground" />
                       </div>
                     </div>
