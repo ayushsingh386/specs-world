@@ -324,7 +324,7 @@ const Products = () => {
               </div>
 
               {/* Grid toggle */}
-              <div className="hidden md:flex items-center gap-1 border border-border rounded-lg p-0.5">
+              <div className="hidden md:flex items-center gap-1 glass-card rounded-lg p-0.5">
                 <button
                   onClick={() => setGridCols(3)}
                   className={`p-1.5 rounded transition-colors ${gridCols === 3 ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
