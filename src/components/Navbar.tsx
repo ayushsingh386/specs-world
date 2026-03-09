@@ -121,24 +121,24 @@ const Navbar = () => {
                   </div>
                 </button>
               </DropdownMenuTrigger>
-               <DropdownMenuContent align="end" className="w-48">
-                <div className="px-2 py-1.5 border-b border-primary/20">
-                   <p className="text-sm font-medium text-foreground truncate">
+               <DropdownMenuContent align="end" className="w-48 rounded-2xl">
+                <div className="px-2 py-1.5 border-b border-primary-foreground/15">
+                   <p className="text-sm font-medium text-primary-foreground truncate">
                      {user.user_metadata?.full_name || "User"}
                    </p>
-                   <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                   <p className="text-xs text-primary-foreground/60 truncate">{user.email}</p>
                  </div>
-                 <DropdownMenuItem onClick={() => navigate("/profile")} className="hover:bg-primary/10 focus:bg-primary/10 transition-colors">
+                 <DropdownMenuItem onClick={() => navigate("/profile")} className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10 focus:bg-primary-foreground/10 focus:text-primary-foreground">
                    <User className="w-4 h-4 mr-2" /> My Account
                  </DropdownMenuItem>
-                 <DropdownMenuItem onClick={() => navigate("/wishlist")} className="hover:bg-primary/10 focus:bg-primary/10 transition-colors">
+                 <DropdownMenuItem onClick={() => navigate("/wishlist")} className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10 focus:bg-primary-foreground/10 focus:text-primary-foreground">
                    <Heart className="w-4 h-4 mr-2" /> Wishlist
                  </DropdownMenuItem>
-                 <DropdownMenuItem onClick={() => navigate("/cart")} className="hover:bg-primary/10 focus:bg-primary/10 transition-colors">
+                 <DropdownMenuItem onClick={() => navigate("/cart")} className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10 focus:bg-primary-foreground/10 focus:text-primary-foreground">
                    <ShoppingCart className="w-4 h-4 mr-2" /> Cart
                  </DropdownMenuItem>
-                 <DropdownMenuSeparator className="bg-primary/10" />
-                 <DropdownMenuItem onClick={handleSignOut} className="text-destructive hover:bg-destructive/10 focus:bg-destructive/10 transition-colors">
+                 <DropdownMenuSeparator className="bg-primary-foreground/15" />
+                 <DropdownMenuItem onClick={handleSignOut} className="text-destructive/80 hover:text-destructive hover:bg-destructive/10 focus:bg-destructive/10 focus:text-destructive">
                    <LogOut className="w-4 h-4 mr-2" /> Sign Out
                  </DropdownMenuItem>
                </DropdownMenuContent>
