@@ -423,7 +423,7 @@ const Products = () => {
                         <select
                           value={sortBy}
                           onChange={(e) => setSortBy(e.target.value)}
-                          className="w-full text-sm font-medium text-foreground bg-card border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                          className="w-full text-sm font-medium text-foreground glass-input rounded-lg px-3 py-2 focus:outline-none"
                         >
                           {sortOptions.map((o) => (
                             <option key={o.value} value={o.value}>{o.label}</option>
