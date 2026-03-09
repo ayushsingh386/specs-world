@@ -274,7 +274,7 @@ const Products = () => {
 
       <div className="pt-20">
         {/* ── Breadcrumb bar ── */}
-        <div className="bg-muted/40 border-b border-border/50">
+        <div className="glass-card rounded-xl border-border/30">
           <div className="container mx-auto px-4 py-3">
             <p className="text-xs text-muted-foreground">
               Home / {pageTitle}
