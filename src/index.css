@@ -190,18 +190,14 @@
   }
 
   .glass-dropdown {
-    background: linear-gradient(135deg, hsla(220, 40%, 12%, 0.1), hsla(225, 35%, 10%, 0.1), hsla(217, 30%, 14%, 0.1));
+    background: linear-gradient(135deg, hsla(220, 40%, 10%, 0.75), hsla(225, 35%, 8%, 0.75), hsla(217, 30%, 12%, 0.75));
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid hsla(217, 50%, 80%, 0.1);
+    border: 1px solid hsla(217, 50%, 60%, 0.15);
     padding: 0.5rem;
     box-shadow: 
-      0 12px 40px hsla(217, 50%, 10%, 0.12),
-      inset 0 1px 0 hsla(217, 50%, 100%, 0.06);
-  }
-
-  .glass-dropdown * {
-    text-shadow: 0 1px 3px hsla(220, 40%, 5%, 0.4);
+      0 12px 40px hsla(217, 50%, 10%, 0.25),
+      inset 0 1px 0 hsla(217, 50%, 100%, 0.08);
   }
 
   .footer-gradient {
