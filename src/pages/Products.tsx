@@ -272,7 +272,7 @@ const Products = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <div className="pt-20">
+      <div className="pt-24">
         {/* ── Breadcrumb bar ── */}
         <div className="glass-card rounded-xl border-border/30">
           <div className="container mx-auto px-4 py-3">
