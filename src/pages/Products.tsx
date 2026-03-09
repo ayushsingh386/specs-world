@@ -298,7 +298,7 @@ const Products = () => {
               {/* Mobile filter toggle */}
               <button
                 onClick={() => setMobileFiltersOpen(true)}
-                className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-muted/50 transition-colors"
+                className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-lg glass-button text-sm font-medium text-foreground"
               >
                 <SlidersHorizontal className="w-4 h-4" />
                 Filters
