@@ -122,23 +122,23 @@ const Navbar = () => {
                 </button>
               </DropdownMenuTrigger>
                <DropdownMenuContent align="end" className="w-48 rounded-2xl">
-                <div className="px-2 py-1.5 border-b border-primary-foreground/15">
-                   <p className="text-sm font-medium text-primary-foreground truncate">
+                <div className="px-3 py-2 border-b border-white/10">
+                   <p className="text-sm font-semibold text-white truncate">
                      {user.user_metadata?.full_name || "User"}
                    </p>
-                   <p className="text-xs text-primary-foreground/60 truncate">{user.email}</p>
+                   <p className="text-xs text-white/50 truncate">{user.email}</p>
                  </div>
-                 <DropdownMenuItem onClick={() => navigate("/profile")} className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10 focus:bg-primary-foreground/10 focus:text-primary-foreground">
+                 <DropdownMenuItem onClick={() => navigate("/profile")} className="text-white/80 hover:text-white hover:bg-white/10 focus:bg-white/10 focus:text-white rounded-lg mt-1">
                    <User className="w-4 h-4 mr-2" /> My Account
                  </DropdownMenuItem>
-                 <DropdownMenuItem onClick={() => navigate("/wishlist")} className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10 focus:bg-primary-foreground/10 focus:text-primary-foreground">
+                 <DropdownMenuItem onClick={() => navigate("/wishlist")} className="text-white/80 hover:text-white hover:bg-white/10 focus:bg-white/10 focus:text-white rounded-lg">
                    <Heart className="w-4 h-4 mr-2" /> Wishlist
                  </DropdownMenuItem>
-                 <DropdownMenuItem onClick={() => navigate("/cart")} className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10 focus:bg-primary-foreground/10 focus:text-primary-foreground">
+                 <DropdownMenuItem onClick={() => navigate("/cart")} className="text-white/80 hover:text-white hover:bg-white/10 focus:bg-white/10 focus:text-white rounded-lg">
                    <ShoppingCart className="w-4 h-4 mr-2" /> Cart
                  </DropdownMenuItem>
-                 <DropdownMenuSeparator className="bg-primary-foreground/15" />
-                 <DropdownMenuItem onClick={handleSignOut} className="text-destructive/80 hover:text-destructive hover:bg-destructive/10 focus:bg-destructive/10 focus:text-destructive">
+                 <DropdownMenuSeparator className="bg-white/10 my-1" />
+                 <DropdownMenuItem onClick={handleSignOut} className="text-red-400/80 hover:text-red-400 hover:bg-red-400/10 focus:bg-red-400/10 focus:text-red-400 rounded-lg">
                    <LogOut className="w-4 h-4 mr-2" /> Sign Out
                  </DropdownMenuItem>
                </DropdownMenuContent>
