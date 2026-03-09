@@ -102,7 +102,6 @@ export default defineConfig(({ mode }) => ({
           "router": ["react-router-dom"],
           "query": ["@tanstack/react-query"],
           "motion": ["framer-motion"],
-          "three-vendor": ["three", "@react-three/fiber", "@react-three/drei"],
           "ui-vendor": ["recharts"],
           "supabase": ["@supabase/supabase-js"],
         },
