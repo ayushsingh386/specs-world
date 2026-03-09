@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 
-// Open front-view glasses imports
-import glassesOpen1 from "@/assets/glasses-open-1.png";
-import glassesOpen2 from "@/assets/glasses-open-2.png";
-import glassesOpen3 from "@/assets/glasses-open-3.png";
-import glassesOpen4 from "@/assets/glasses-open-4.png";
-import glassesOpen5 from "@/assets/glasses-open-5.png";
-import glassesOpen6 from "@/assets/glasses-open-6.png";
+// Shape-based dummy glasses (clean front-view, no arms)
+import glassesRectangular from "@/assets/shape-glasses-rectangular.png";
+import glassesRound from "@/assets/shape-glasses-round.png";
+import glassesCateye from "@/assets/shape-glasses-cateye.png";
+import glassesAviator from "@/assets/shape-glasses-aviator.png";
+import glassesWayfarer from "@/assets/shape-glasses-wayfarer.png";
+import glassesOval from "@/assets/shape-glasses-oval.png";
 
 const FACE_MESH_CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/";
 
@@ -24,31 +24,28 @@ interface FaceShapeResult {
   confidence: number;
 }
 
-interface GlassesOption {
+interface GlassesShape {
   id: string;
-  name: string;
-  brand: string;
-  price: number;
-  originalPrice: number;
+  shape: string;
+  label: string;
   image: string;
-  frameShape: string;
 }
 
-const glassesOptions: GlassesOption[] = [
-  { id: "1", name: "Urban Edge Rectangle", brand: "VisionX", price: 1499, originalPrice: 2999, image: glassesOpen1, frameShape: "rectangular" },
-  { id: "2", name: "Noir Luxe Cat-Eye", brand: "OptiCraft", price: 2499, originalPrice: 4999, image: glassesOpen2, frameShape: "cat-eye" },
-  { id: "3", name: "Heritage Round Gold", brand: "ClassicVue", price: 1999, originalPrice: 3499, image: glassesOpen3, frameShape: "round" },
-  { id: "4", name: "Feline Grace Cat-Eye", brand: "LuxFrame", price: 1799, originalPrice: 3299, image: glassesOpen4, frameShape: "cat-eye" },
-  { id: "5", name: "SportX Mirror Blue", brand: "ActiveVision", price: 2199, originalPrice: 3999, image: glassesOpen5, frameShape: "wayfarer" },
-  { id: "6", name: "Crystal Clear Frame", brand: "PureOptic", price: 999, originalPrice: 1999, image: glassesOpen6, frameShape: "wayfarer" },
+const glassesShapes: GlassesShape[] = [
+  { id: "rectangular", shape: "rectangular", label: "Rectangular", image: glassesRectangular },
+  { id: "round", shape: "round", label: "Round", image: glassesRound },
+  { id: "cateye", shape: "cat-eye", label: "Cat-Eye", image: glassesCateye },
+  { id: "aviator", shape: "aviator", label: "Aviator", image: glassesAviator },
+  { id: "wayfarer", shape: "wayfarer", label: "Wayfarer", image: glassesWayfarer },
+  { id: "oval", shape: "oval", label: "Oval", image: glassesOval },
 ];
 
 const SHAPE_RECOMMENDATIONS: Record<FaceShape, { frames: string[]; avoid: string[]; description: string; emoji: string }> = {
-  oval: { emoji: "🥚", description: "Balanced face — almost every frame style suits you!", frames: ["rectangular", "wayfarer", "aviator", "cat-eye", "round"], avoid: [] },
-  round: { emoji: "🔵", description: "Angular frames add definition to your soft features.", frames: ["rectangular", "wayfarer", "cat-eye"], avoid: ["round"] },
-  square: { emoji: "🟥", description: "Rounded frames soften your strong jawline.", frames: ["round", "oval", "aviator", "cat-eye"], avoid: ["rectangular"] },
-  heart: { emoji: "💜", description: "Bottom-heavy frames balance your wider forehead.", frames: ["round", "aviator", "wayfarer", "oval"], avoid: ["cat-eye"] },
-  oblong: { emoji: "📐", description: "Wider frames add width and break the length.", frames: ["round", "wayfarer", "aviator", "cat-eye"], avoid: ["oval"] },
+  oval: { emoji: "🥚", description: "Lucky you! Oval faces are balanced and suit almost every frame style.", frames: ["rectangular", "wayfarer", "aviator", "cat-eye", "round"], avoid: [] },
+  round: { emoji: "🔵", description: "Angular frames add definition and structure to your soft, curved features.", frames: ["rectangular", "wayfarer", "cat-eye"], avoid: ["round"] },
+  square: { emoji: "🟥", description: "Rounded and thinner frames soften your strong jawline and angles.", frames: ["round", "oval", "aviator", "cat-eye"], avoid: ["rectangular"] },
+  heart: { emoji: "💜", description: "Bottom-heavy or rounded frames balance your wider forehead beautifully.", frames: ["round", "aviator", "wayfarer", "oval"], avoid: ["cat-eye"] },
+  oblong: { emoji: "📐", description: "Wider, oversized frames add width and break the length of your face.", frames: ["round", "wayfarer", "aviator", "cat-eye"], avoid: ["oval"] },
 };
 
 function analyzeFaceShape(landmarks: any[]): FaceShapeResult {
@@ -109,17 +106,16 @@ const VirtualTryOn = () => {
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const [faceLandmarks, setFaceLandmarks] = useState<any[] | null>(null);
   const [faceShapeResult, setFaceShapeResult] = useState<FaceShapeResult | null>(null);
-  const [showAnalysis, setShowAnalysis] = useState(false);
 
   const streamRef = useRef<MediaStream | null>(null);
   const faceMeshRef = useRef<any>(null);
   const animFrameRef = useRef<number>(0);
   const faceCheckIntervalRef = useRef<any>(null);
 
-  // Preload glasses images
+  // Preload all glasses images
   const frameImagesRef = useRef<Map<number, HTMLImageElement>>(new Map());
   useEffect(() => {
-    glassesOptions.forEach((g, i) => {
+    glassesShapes.forEach((g, i) => {
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.src = g.image;
@@ -134,13 +130,11 @@ const VirtualTryOn = () => {
         video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
       });
       streamRef.current = stream;
-
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         await videoRef.current.play();
       }
 
-      // Load FaceMesh for face position detection
       const { FaceMesh } = await import("@mediapipe/face_mesh");
       const mesh = new FaceMesh({ locateFile: (file: string) => `${FACE_MESH_CDN}${file}` });
       mesh.setOptions({ maxNumFaces: 1, refineLandmarks: true, minDetectionConfidence: 0.7, minTrackingConfidence: 0.7 });
@@ -148,9 +142,7 @@ const VirtualTryOn = () => {
 
       setCameraActive(true);
       setPhase("capture");
-      toast.success("Camera ready! Position your face in the circle.");
-
-      // Start face position checking
+      toast.success("Camera ready! Position your face in the oval.");
       startFaceCheck();
     } catch {
       toast.error("Could not access camera. Please allow camera permissions.");
@@ -169,63 +161,55 @@ const VirtualTryOn = () => {
           faceMeshRef.current.send({ image: videoRef.current! });
         });
         if (results.multiFaceLandmarks?.length > 0) {
-          const landmarks = results.multiFaceLandmarks[0];
-          // Check if face is roughly centered
-          const noseTip = landmarks[1];
-          const isCentered = noseTip.x > 0.3 && noseTip.x < 0.7 && noseTip.y > 0.25 && noseTip.y < 0.75;
-          setFaceInPosition(isCentered);
+          const nose = results.multiFaceLandmarks[0][1];
+          setFaceInPosition(nose.x > 0.3 && nose.x < 0.7 && nose.y > 0.2 && nose.y < 0.75);
         } else {
           setFaceInPosition(false);
         }
-      } catch {
-        // Ignore errors during face check
-      }
-    }, 500);
+      } catch { /* ignore */ }
+    }, 400);
   };
 
   const capturePhoto = async () => {
     if (!videoRef.current || !faceMeshRef.current) return;
 
-    // 3-2-1 countdown
     for (let i = 3; i > 0; i--) {
       setCountdown(i);
-      await new Promise(r => setTimeout(r, 800));
+      await new Promise(r => setTimeout(r, 700));
     }
     setCountdown(null);
     setPhase("processing");
 
-    // Capture the frame
     const video = videoRef.current;
     const tempCanvas = document.createElement("canvas");
     tempCanvas.width = video.videoWidth;
     tempCanvas.height = video.videoHeight;
     const tempCtx = tempCanvas.getContext("2d")!;
-    // Mirror the image
     tempCtx.translate(tempCanvas.width, 0);
     tempCtx.scale(-1, 1);
     tempCtx.drawImage(video, 0, 0);
     tempCtx.setTransform(1, 0, 0, 1, 0, 0);
-
     const imageDataUrl = tempCanvas.toDataURL("image/png");
     setCapturedImage(imageDataUrl);
 
-    // Stop face check interval
     if (faceCheckIntervalRef.current) clearInterval(faceCheckIntervalRef.current);
 
-    // Run face detection on the captured image
     try {
       const results = await new Promise<any>((resolve) => {
         faceMeshRef.current.onResults(resolve);
         faceMeshRef.current.send({ image: video });
       });
-
       if (results.multiFaceLandmarks?.length > 0) {
         const landmarks = results.multiFaceLandmarks[0];
         const mirrored = landmarks.map((l: any) => ({ ...l, x: 1 - l.x }));
         setFaceLandmarks(mirrored);
+        setFaceShapeResult(analyzeFaceShape(mirrored));
 
-        const shapeResult = analyzeFaceShape(mirrored);
-        setFaceShapeResult(shapeResult);
+        // Auto-select the first recommended shape
+        const shape = analyzeFaceShape(mirrored).shape;
+        const rec = SHAPE_RECOMMENDATIONS[shape];
+        const firstRecIdx = glassesShapes.findIndex(g => rec.frames.includes(g.shape));
+        if (firstRecIdx >= 0) setSelectedFrame(firstRecIdx);
       } else {
         toast.error("Could not detect face. Please try again.");
         retake();
@@ -237,10 +221,9 @@ const VirtualTryOn = () => {
       return;
     }
 
-    // Stop camera stream
     stopStream();
     setPhase("tryOn");
-    toast.success("Photo captured! Try different frames on your face.");
+    toast.success("Try different frame shapes on your face!");
   };
 
   const stopStream = () => {
@@ -258,14 +241,12 @@ const VirtualTryOn = () => {
     setCapturedImage(null);
     setFaceLandmarks(null);
     setFaceShapeResult(null);
-    setShowAnalysis(false);
     setPhase("capture");
     setFaceInPosition(false);
-    // Restart camera
     setTimeout(() => startCamera(), 300);
   };
 
-  // Draw glasses on captured image
+  // Refined glasses overlay drawing
   const drawOverlay = useCallback(() => {
     const canvas = overlayCanvasRef.current;
     if (!canvas || !capturedImage || !faceLandmarks) return;
@@ -284,48 +265,73 @@ const VirtualTryOn = () => {
 
       const w = canvas.width;
       const h = canvas.height;
-      const landmarks = faceLandmarks;
+      const lm = faceLandmarks;
 
-      const leftTemple = landmarks[234];
-      const rightTemple = landmarks[454];
-      const leftEyeOuter = landmarks[33];
-      const rightEyeOuter = landmarks[263];
-      const noseBridge = landmarks[6];
+      // Key landmarks
+      const leftEyeInner = lm[133];   // inner corner left eye
+      const rightEyeInner = lm[362];  // inner corner right eye
+      const leftEyeOuter = lm[33];    // outer corner left eye
+      const rightEyeOuter = lm[263];  // outer corner right eye
+      const leftTemple = lm[234];     // left face edge
+      const rightTemple = lm[454];    // right face edge
+      const noseBridge = lm[6];       // top of nose bridge (between eyes)
+      const noseBottom = lm[4];       // nose tip
 
-      const eyeDistance = Math.sqrt(
-        Math.pow((rightEyeOuter.x - leftEyeOuter.x) * w, 2) +
-        Math.pow((rightEyeOuter.y - leftEyeOuter.y) * h, 2)
-      );
+      // Calculate eye centers
+      const leftEyeCenterX = ((leftEyeInner.x + leftEyeOuter.x) / 2) * w;
+      const leftEyeCenterY = ((leftEyeInner.y + leftEyeOuter.y) / 2) * h;
+      const rightEyeCenterX = ((rightEyeInner.x + rightEyeOuter.x) / 2) * w;
+      const rightEyeCenterY = ((rightEyeInner.y + rightEyeOuter.y) / 2) * h;
 
-      const faceWidth = Math.sqrt(
+      // Glasses center = midpoint between eye centers
+      const centerX = (leftEyeCenterX + rightEyeCenterX) / 2;
+      const centerY = (leftEyeCenterY + rightEyeCenterY) / 2;
+
+      // Width: slightly wider than temple-to-temple
+      const templeWidth = Math.sqrt(
         Math.pow((rightTemple.x - leftTemple.x) * w, 2) +
         Math.pow((rightTemple.y - leftTemple.y) * h, 2)
       );
 
-      const glassesWidth = Math.min(eyeDistance * 1.65, faceWidth * 0.95);
-      const glassesHeight = glassesWidth * 0.45;
+      const eyeSpan = Math.sqrt(
+        Math.pow((rightEyeOuter.x - leftEyeOuter.x) * w, 2) +
+        Math.pow((rightEyeOuter.y - leftEyeOuter.y) * h, 2)
+      );
 
-      const centerX = ((leftEyeOuter.x + rightEyeOuter.x) / 2) * w;
-      const centerY = noseBridge.y * h + glassesHeight * 0.05;
+      // Use eye span as primary sizing reference (more stable)
+      const glassesWidth = eyeSpan * 1.45;
+      // Aspect ratio of the glasses image
+      const imgAspect = glassesImg.naturalHeight / glassesImg.naturalWidth;
+      const glassesHeight = glassesWidth * imgAspect;
 
+      // Vertical position: align center of glasses with nose bridge level
+      const bridgeY = noseBridge.y * h;
+      const verticalCenter = bridgeY + glassesHeight * 0.08; // slight downward nudge
+
+      // Rotation based on eye tilt
       const angle = Math.atan2(
         (rightEyeOuter.y - leftEyeOuter.y) * h,
         (rightEyeOuter.x - leftEyeOuter.x) * w
       );
 
+      // 3D perspective from Z-depth
       const leftZ = leftEyeOuter.z || 0;
       const rightZ = rightEyeOuter.z || 0;
       const zDiff = rightZ - leftZ;
-      const perspectiveScale = 1 + zDiff * 0.3;
+      const perspectiveScale = 1 + zDiff * 0.25;
 
       ctx.save();
-      ctx.translate(centerX, centerY);
+      ctx.translate(centerX, verticalCenter);
       ctx.rotate(angle);
-      if (Math.abs(zDiff) > 0.01) ctx.transform(1, 0, zDiff * 0.15, 1, 0, 0);
 
-      ctx.shadowColor = "rgba(0, 0, 0, 0.3)";
-      ctx.shadowBlur = 15;
-      ctx.shadowOffsetY = 8;
+      if (Math.abs(zDiff) > 0.01) {
+        ctx.transform(1, 0, zDiff * 0.12, 1, 0, 0);
+      }
+
+      // Subtle shadow for realism
+      ctx.shadowColor = "rgba(0, 0, 0, 0.2)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 4;
 
       ctx.drawImage(
         glassesImg,
@@ -343,7 +349,7 @@ const VirtualTryOn = () => {
     if (phase === "tryOn") drawOverlay();
   }, [phase, drawOverlay]);
 
-  // Draw live camera feed with face guide
+  // Live camera feed with face guide oval
   useEffect(() => {
     if (phase !== "capture" || !cameraActive) return;
     const canvas = canvasRef.current;
@@ -358,57 +364,69 @@ const VirtualTryOn = () => {
       canvas.width = video.videoWidth || 640;
       canvas.height = video.videoHeight || 480;
 
-      // Mirror video
       ctx.save();
       ctx.translate(canvas.width, 0);
       ctx.scale(-1, 1);
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       ctx.restore();
 
-      // Dark overlay outside the oval
       const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const rx = canvas.width * 0.22;
-      const ry = canvas.height * 0.38;
+      const cy = canvas.height * 0.45;
+      const rx = canvas.width * 0.2;
+      const ry = canvas.height * 0.36;
 
+      // Dark vignette outside oval
       ctx.save();
-      ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Clear the oval area
       ctx.globalCompositeOperation = "destination-out";
       ctx.beginPath();
       ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      // Oval border
+      // Oval border with glow when face is aligned
       ctx.save();
-      ctx.strokeStyle = faceInPosition
-        ? "rgba(52, 211, 153, 0.8)"  // green when face in position
-        : "rgba(255, 255, 255, 0.5)";
-      ctx.lineWidth = 3;
-      ctx.setLineDash(faceInPosition ? [] : [12, 8]);
+      if (faceInPosition) {
+        ctx.shadowColor = "rgba(52, 211, 153, 0.6)";
+        ctx.shadowBlur = 20;
+      }
+      ctx.strokeStyle = faceInPosition ? "rgba(52, 211, 153, 0.9)" : "rgba(255, 255, 255, 0.4)";
+      ctx.lineWidth = faceInPosition ? 3 : 2;
+      ctx.setLineDash(faceInPosition ? [] : [10, 8]);
       ctx.beginPath();
       ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
-      // Animated scanning line
+      // Scanning line animation when looking for face
       if (!faceInPosition) {
-        const scanY = cy - ry + ((Date.now() % 2000) / 2000) * ry * 2;
+        const progress = (Date.now() % 2500) / 2500;
+        const scanY = cy - ry + progress * ry * 2;
         ctx.save();
         ctx.beginPath();
         ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
         ctx.clip();
-        const grad = ctx.createLinearGradient(cx - rx, scanY - 2, cx + rx, scanY + 2);
+        const grad = ctx.createLinearGradient(cx - rx, scanY - 3, cx + rx, scanY + 3);
         grad.addColorStop(0, "rgba(59, 130, 246, 0)");
-        grad.addColorStop(0.5, "rgba(59, 130, 246, 0.4)");
+        grad.addColorStop(0.5, "rgba(59, 130, 246, 0.5)");
         grad.addColorStop(1, "rgba(59, 130, 246, 0)");
         ctx.fillStyle = grad;
-        ctx.fillRect(cx - rx, scanY - 2, rx * 2, 4);
+        ctx.fillRect(cx - rx, scanY - 3, rx * 2, 6);
         ctx.restore();
       }
+
+      // Guide text on canvas
+      ctx.save();
+      ctx.font = "14px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+      ctx.fillText(
+        faceInPosition ? "✓ Perfect! Tap capture" : "Position your face in the oval",
+        cx,
+        cy + ry + 30
+      );
+      ctx.restore();
 
       animFrameRef.current = requestAnimationFrame(draw);
     };
@@ -421,7 +439,7 @@ const VirtualTryOn = () => {
     const canvas = overlayCanvasRef.current;
     if (!canvas) return;
     const link = document.createElement("a");
-    link.download = `tryon-${glassesOptions[selectedFrame].name}-${Date.now()}.png`;
+    link.download = `tryon-${glassesShapes[selectedFrame].label}-${Date.now()}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
     toast.success("Screenshot saved!");
@@ -431,11 +449,10 @@ const VirtualTryOn = () => {
     return () => { stopStream(); cancelAnimationFrame(animFrameRef.current); };
   }, []);
 
-  const nextFrame = () => setSelectedFrame(p => (p + 1) % glassesOptions.length);
-  const prevFrame = () => setSelectedFrame(p => (p - 1 + glassesOptions.length) % glassesOptions.length);
-
-  const currentGlasses = glassesOptions[selectedFrame];
+  const currentShape = glassesShapes[selectedFrame];
   const recommendation = faceShapeResult ? SHAPE_RECOMMENDATIONS[faceShapeResult.shape] : null;
+  const isRecommended = recommendation ? recommendation.frames.includes(currentShape.shape) : false;
+  const isAvoided = recommendation ? recommendation.avoid.includes(currentShape.shape) : false;
 
   return (
     <div className="min-h-screen bg-background">
@@ -445,9 +462,9 @@ const VirtualTryOn = () => {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-8">
           <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">Virtual Try-On</h1>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            {phase === "capture" && "Position your face in the circle and capture a photo to try on frames"}
-            {phase === "processing" && "Analyzing your face..."}
-            {phase === "tryOn" && "Swipe through frames to find your perfect match"}
+            {phase === "capture" && "Position your face in the oval and capture a photo"}
+            {phase === "processing" && "Analyzing your face shape..."}
+            {phase === "tryOn" && "See which frame shapes suit your face best"}
           </p>
         </motion.div>
 
@@ -458,15 +475,13 @@ const VirtualTryOn = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="relative glass-card rounded-3xl overflow-hidden aspect-video mb-6"
           >
-            {/* Hidden video for camera */}
             <video ref={videoRef} className="hidden" playsInline muted />
 
-            {/* CAPTURE PHASE - live camera with face guide */}
+            {/* CAPTURE PHASE */}
             {phase === "capture" && (
               <>
                 <canvas ref={canvasRef} className={`w-full h-full object-cover ${!cameraActive ? "hidden" : ""}`} />
 
-                {/* Countdown overlay */}
                 <AnimatePresence>
                   {countdown !== null && (
                     <motion.div
@@ -481,7 +496,7 @@ const VirtualTryOn = () => {
                   )}
                 </AnimatePresence>
 
-                {/* Face position status */}
+                {/* Status badge */}
                 {cameraActive && (
                   <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10">
                     <div className={`flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md text-sm font-medium transition-all ${
@@ -490,7 +505,7 @@ const VirtualTryOn = () => {
                         : "bg-white/10 text-white border border-white/20"
                     }`}>
                       <span className={`w-2 h-2 rounded-full ${faceInPosition ? "bg-emerald-400 animate-pulse" : "bg-white/60"}`} />
-                      {faceInPosition ? "Face in position — Ready!" : "Align your face in the circle"}
+                      {faceInPosition ? "Ready to capture!" : "Align your face"}
                     </div>
                   </div>
                 )}
@@ -505,11 +520,11 @@ const VirtualTryOn = () => {
                       disabled={!faceInPosition}
                       className={`w-16 h-16 rounded-full flex items-center justify-center transition-all ${
                         faceInPosition
-                          ? "bg-white shadow-lg shadow-white/30 hover:shadow-white/50"
+                          ? "bg-white shadow-lg shadow-white/30"
                           : "bg-white/30 cursor-not-allowed"
                       }`}
                     >
-                      <div className={`w-12 h-12 rounded-full border-4 transition-colors ${
+                      <div className={`w-12 h-12 rounded-full border-4 ${
                         faceInPosition ? "border-primary bg-white" : "border-white/40 bg-white/20"
                       }`} />
                     </motion.button>
@@ -526,12 +541,11 @@ const VirtualTryOn = () => {
                     <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="relative z-10 text-center">
                       <div className="w-24 h-24 rounded-full glass-card flex items-center justify-center mx-auto mb-6 relative">
                         <Camera className="w-10 h-10 text-foreground/50" />
-                        {/* Oval guide preview */}
                         <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/30 animate-pulse" />
                       </div>
-                      <p className="font-display font-semibold text-foreground text-lg mb-2">Capture Your Look</p>
+                      <p className="font-display font-semibold text-foreground text-lg mb-2">Find Your Perfect Frame Shape</p>
                       <p className="text-muted-foreground text-sm mb-6 max-w-sm">
-                        Take a photo and try on glasses from our store — just like Lenskart's Try 3D!
+                        Take a photo and our AI will analyze your face shape and show you which glasses suit you best
                       </p>
                       <Button onClick={startCamera} disabled={loading} className="rounded-xl gradient-bg text-primary-foreground border-0 font-display font-semibold glow px-8 h-12">
                         {loading ? (
@@ -549,34 +563,45 @@ const VirtualTryOn = () => {
             {/* PROCESSING PHASE */}
             {phase === "processing" && (
               <div className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-md">
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="text-center"
-                >
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center">
                   <div className="w-20 h-20 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4 animate-pulse">
                     <Sparkles className="w-8 h-8 text-primary-foreground" />
                   </div>
                   <p className="font-display font-semibold text-foreground text-lg">Analyzing your face...</p>
-                  <p className="text-muted-foreground text-sm mt-1">Detecting landmarks & face shape</p>
+                  <p className="text-muted-foreground text-sm mt-1">Detecting face shape & landmarks</p>
                 </motion.div>
               </div>
             )}
 
-            {/* TRY-ON PHASE - captured image with glasses overlay */}
+            {/* TRY-ON PHASE */}
             {phase === "tryOn" && (
               <>
                 <canvas ref={overlayCanvasRef} className="w-full h-full object-contain" />
 
-                {/* Current glasses info */}
+                {/* Recommendation badge */}
+                <div className="absolute top-4 left-4 flex flex-col gap-2">
+                  {isRecommended && (
+                    <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      ✅ Recommended for your face
+                    </span>
+                  )}
+                  {isAvoided && (
+                    <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md text-xs font-semibold bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                      ⚠️ Not ideal for your face shape
+                    </span>
+                  )}
+                  {!isRecommended && !isAvoided && (
+                    <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md text-xs font-semibold bg-white/10 text-white border border-white/20">
+                      Try this shape
+                    </span>
+                  )}
+                </div>
+
+                {/* Shape label + actions */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <div className="glass-card rounded-xl px-4 py-2 backdrop-blur-md">
-                    <p className="text-xs text-primary-foreground/60 font-medium">{currentGlasses.brand}</p>
-                    <p className="text-sm font-display font-semibold text-primary-foreground">{currentGlasses.name}</p>
-                    <div className="flex items-center gap-2">
-                      <p className="text-xs font-bold text-primary-foreground">₹{currentGlasses.price.toLocaleString()}</p>
-                      <p className="text-[10px] text-primary-foreground/40 line-through">₹{currentGlasses.originalPrice.toLocaleString()}</p>
-                    </div>
+                  <div className="glass-card rounded-xl px-4 py-2.5 backdrop-blur-md">
+                    <p className="text-sm font-display font-semibold text-primary-foreground">{currentShape.label}</p>
+                    <p className="text-xs text-primary-foreground/60">Frame Shape</p>
                   </div>
                   <div className="flex gap-2">
                     <Button onClick={takeScreenshot} variant="outline" size="sm" className="rounded-xl glass-card border-border text-primary-foreground hover:bg-primary/20 h-10">
@@ -587,108 +612,107 @@ const VirtualTryOn = () => {
                     </Button>
                   </div>
                 </div>
-
-                {/* Face shape badge */}
-                {faceShapeResult && (
-                  <div className="absolute top-4 left-4 flex flex-col gap-2">
-                    <button
-                      onClick={() => setShowAnalysis(!showAnalysis)}
-                      className="flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md text-xs font-medium bg-primary/20 text-primary border border-primary/30 hover:bg-primary/30 transition-colors"
-                    >
-                      <span>{SHAPE_RECOMMENDATIONS[faceShapeResult.shape].emoji}</span>
-                      {faceShapeResult.shape.charAt(0).toUpperCase() + faceShapeResult.shape.slice(1)} Face
-                      • {Math.round(faceShapeResult.confidence * 100)}%
-                    </button>
-                  </div>
-                )}
               </>
             )}
           </motion.div>
 
-          {/* Face Shape Analysis Panel */}
+          {/* Face Shape Analysis */}
           <AnimatePresence>
-            {showAnalysis && faceShapeResult && recommendation && (
+            {phase === "tryOn" && faceShapeResult && recommendation && (
               <motion.div
-                initial={{ opacity: 0, y: 20, height: 0 }}
-                animate={{ opacity: 1, y: 0, height: "auto" }}
-                exit={{ opacity: 0, y: -10, height: 0 }}
-                className="mb-6 overflow-hidden"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-6"
               >
-                <div className="rounded-2xl border border-primary/20 bg-card p-6 relative">
-                  <button onClick={() => setShowAnalysis(false)} className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-                    <X className="w-4 h-4" />
-                  </button>
+                <div className="rounded-2xl border border-primary/20 bg-card p-5">
                   <div className="flex items-start gap-4 mb-4">
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-2xl shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-2xl shrink-0">
                       {recommendation.emoji}
                     </div>
                     <div>
-                      <h3 className="font-display text-xl font-bold text-foreground">
-                        {faceShapeResult.shape.charAt(0).toUpperCase() + faceShapeResult.shape.slice(1)} Face Shape
+                      <h3 className="font-display text-lg font-bold text-foreground">
+                        Your face shape: {faceShapeResult.shape.charAt(0).toUpperCase() + faceShapeResult.shape.slice(1)}
+                        <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary font-semibold">
+                          {Math.round(faceShapeResult.confidence * 100)}% match
+                        </span>
                       </h3>
-                      <p className="text-sm text-muted-foreground">{recommendation.description}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{recommendation.description}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <span className="text-xs font-semibold text-foreground mr-1">Best frames:</span>
+                    <span className="text-xs font-semibold text-foreground">Best shapes:</span>
                     {recommendation.frames.map(shape => (
-                      <span key={shape} className="px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 text-xs font-semibold capitalize">
+                      <span key={shape} className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 text-xs font-semibold capitalize">
                         {shape}
                       </span>
                     ))}
+                    {recommendation.avoid.length > 0 && (
+                      <>
+                        <span className="text-xs font-semibold text-foreground ml-2">Avoid:</span>
+                        {recommendation.avoid.map(shape => (
+                          <span key={shape} className="px-2.5 py-1 rounded-full bg-destructive/10 text-destructive border border-destructive/20 text-xs font-semibold capitalize">
+                            {shape}
+                          </span>
+                        ))}
+                      </>
+                    )}
                   </div>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Frame selector - shown in try-on phase */}
+          {/* Frame shape selector */}
           {phase === "tryOn" && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-              <div className="flex items-center gap-4 justify-center mb-4">
-                <button onClick={prevFrame} className="p-2 rounded-xl glass-card text-foreground/70 hover:text-foreground transition-colors">
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <p className="text-sm text-muted-foreground font-medium">{selectedFrame + 1} / {glassesOptions.length}</p>
-                <button onClick={nextFrame} className="p-2 rounded-xl glass-card text-foreground/70 hover:text-foreground transition-colors">
-                  <ChevronRight className="w-5 h-5" />
-                </button>
+              <p className="text-center text-sm font-medium text-muted-foreground mb-3">
+                Tap a frame shape to see how it looks on you
+              </p>
+
+              <div className="flex gap-3 overflow-x-auto pb-3 justify-center">
+                {glassesShapes.map((glasses, i) => {
+                  const isRec = recommendation?.frames.includes(glasses.shape);
+                  const isAvoid = recommendation?.avoid.includes(glasses.shape);
+                  return (
+                    <button
+                      key={glasses.id}
+                      onClick={() => setSelectedFrame(i)}
+                      className={`shrink-0 w-28 rounded-xl p-3 transition-all duration-300 flex flex-col items-center justify-center gap-1 relative ${
+                        selectedFrame === i
+                          ? "ring-2 ring-primary ring-offset-2 ring-offset-background glass-card scale-105"
+                          : "glass-card opacity-60 hover:opacity-100"
+                      }`}
+                    >
+                      {isRec && (
+                        <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-500 text-[8px] text-white flex items-center justify-center font-bold">✓</span>
+                      )}
+                      {isAvoid && (
+                        <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-amber-500 text-[8px] text-white flex items-center justify-center font-bold">!</span>
+                      )}
+                      <img src={glasses.image} alt={glasses.label} className="w-20 h-12 object-contain" loading="lazy" />
+                      <p className="text-[10px] text-foreground/70 font-medium">{glasses.label}</p>
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="flex gap-3 overflow-x-auto pb-2 justify-center">
-                {glassesOptions.map((glasses, i) => (
-                  <button
-                    key={glasses.id}
-                    onClick={() => setSelectedFrame(i)}
-                    className={`shrink-0 w-24 h-20 rounded-xl p-2 transition-all duration-300 flex flex-col items-center justify-center ${
-                      selectedFrame === i
-                        ? "ring-2 ring-primary ring-offset-2 ring-offset-background glass-card scale-105"
-                        : "glass-card opacity-60 hover:opacity-100"
-                    }`}
-                  >
-                    <img src={glasses.image} alt={glasses.name} className="w-16 h-10 object-contain mb-1" loading="lazy" />
-                    <p className="text-[9px] text-foreground/70 truncate w-full text-center">{glasses.name}</p>
-                  </button>
-                ))}
-              </div>
-
-              {/* Buy button */}
+              {/* Shop CTA */}
               <div className="text-center mt-6">
-                <Link to={`/products`}>
+                <Link to={`/products?shape=${currentShape.shape}`}>
                   <Button className="rounded-xl gradient-bg text-primary-foreground border-0 font-display font-semibold glow px-8 h-12">
-                    <ShoppingCart className="w-4 h-4 mr-2" /> Shop This Frame — ₹{currentGlasses.price.toLocaleString()}
+                    <ShoppingCart className="w-4 h-4 mr-2" /> Shop {currentShape.label} Frames
                   </Button>
                 </Link>
               </div>
             </motion.div>
           )}
 
-          {/* Features section */}
+          {/* Feature cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10">
             {[
-              { icon: "📸", title: "Capture & Try", desc: "Take a photo and see glasses on your face instantly" },
-              { icon: "🧠", title: "AI Face Analysis", desc: "Detects your face shape and recommends perfect frames" },
-              { icon: "🔄", title: "Browse & Compare", desc: "Switch between frames on your captured photo" },
+              { icon: "📸", title: "Capture & Analyze", desc: "Take a photo and get AI face shape analysis instantly" },
+              { icon: "🧠", title: "Shape Recommendations", desc: "Find out which frame shapes flatter your face the most" },
+              { icon: "👓", title: "Try On Shapes", desc: "See different frame shapes placed on your actual face" },
             ].map((feature) => (
               <div key={feature.title} className="glass-card rounded-2xl p-6 text-center">
                 <span className="text-3xl mb-3 block">{feature.icon}</span>
