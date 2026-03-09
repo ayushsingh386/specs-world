@@ -161,13 +161,13 @@ const HeroCarousel = () => {
 
       <button
         onClick={() => setCurrent((p) => (p - 1 + heroSlides.length) % heroSlides.length)}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-background/20 backdrop-blur-sm flex items-center justify-center text-primary-foreground hover:bg-background/40 transition-colors"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full glass-button flex items-center justify-center text-primary-foreground hover:scale-105 transition-transform"
       >
         <ArrowLeft className="w-5 h-5" />
       </button>
       <button
         onClick={() => setCurrent((p) => (p + 1) % heroSlides.length)}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-background/20 backdrop-blur-sm flex items-center justify-center text-primary-foreground hover:bg-background/40 transition-colors"
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full glass-button flex items-center justify-center text-primary-foreground hover:scale-105 transition-transform"
       >
         <ArrowRight className="w-5 h-5" />
       </button>
