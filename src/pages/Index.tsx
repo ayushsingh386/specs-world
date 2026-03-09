@@ -401,7 +401,7 @@ const Index = () => {
                             </h3>
                             <p className="text-primary-foreground/70 text-sm">{brand.tagline}</p>
                           </div>
-                          <span className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-foreground/20 text-primary-foreground text-xs font-medium backdrop-blur-sm group-hover:bg-primary-foreground/30 transition-colors">
+                          <span className="flex items-center gap-1 px-3 py-1.5 rounded-full glass-badge text-primary-foreground text-xs font-medium group-hover:border-primary/30 transition-all">
                             Shop <ChevronRight className="w-3 h-3" />
                           </span>
                         </div>
