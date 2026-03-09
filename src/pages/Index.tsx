@@ -507,7 +507,7 @@ const Index = () => {
                         <h3 className="font-display font-bold text-foreground">{item.title}</h3>
                         <p className="text-sm text-muted-foreground">{item.subtitle}</p>
                       </div>
-                      <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                      <div className="w-10 h-10 rounded-full glass-card flex items-center justify-center group-hover:border-primary/30 transition-all">
                         <ArrowRight className="w-4 h-4 text-foreground" />
                       </div>
                     </div>
