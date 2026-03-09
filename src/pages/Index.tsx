@@ -286,7 +286,7 @@ const Index = () => {
                 >
                   <motion.div
                     whileHover={{ scale: 1.05 }}
-                    className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-muted/50 group-hover:ring-2 ring-primary/40 transition-all"
+                    className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden glass-card group-hover:border-primary/40 transition-all"
                   >
                     <OptimizedImage
                       src={shape.image}
