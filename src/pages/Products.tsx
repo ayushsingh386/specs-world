@@ -22,7 +22,7 @@ const FilterSection = ({
   onToggle: () => void;
   children: React.ReactNode;
 }) => (
-  <div className="border-b border-border/60 last:border-b-0">
+  <div className="border-b border-border/30 last:border-b-0">
     <button
       onClick={onToggle}
       className="flex items-center justify-between w-full py-3.5 px-1 text-sm font-semibold text-foreground hover:text-primary transition-colors"
@@ -202,7 +202,7 @@ const Products = () => {
   const filterContent = (
     <div className="space-y-0">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-border/60">
+      <div className="flex items-center justify-between pb-3 border-b border-border/30">
         <h3 className="font-display font-bold text-foreground text-base">
           Filters
           {activeFilterCount > 0 && (
@@ -274,7 +274,7 @@ const Products = () => {
 
       <div className="pt-20">
         {/* ── Breadcrumb bar ── */}
-        <div className="bg-muted/40 border-b border-border/50">
+        <div className="glass-card rounded-xl border-border/30">
           <div className="container mx-auto px-4 py-3">
             <p className="text-xs text-muted-foreground">
               Home / {pageTitle}
@@ -283,7 +283,7 @@ const Products = () => {
         </div>
 
         {/* ── Sort & toolbar bar ── */}
-        <div className="sticky top-16 z-30 bg-background/95 backdrop-blur-md border-b border-border/50">
+        <div className="sticky top-20 z-30 glass-card rounded-none border-x-0 border-t-0">
           <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <h1 className="font-display text-lg md:text-xl font-bold text-foreground">
@@ -298,7 +298,7 @@ const Products = () => {
               {/* Mobile filter toggle */}
               <button
                 onClick={() => setMobileFiltersOpen(true)}
-                className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-muted/50 transition-colors"
+                className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-lg glass-button text-sm font-medium text-foreground"
               >
                 <SlidersHorizontal className="w-4 h-4" />
                 Filters
@@ -324,7 +324,7 @@ const Products = () => {
               </div>
 
               {/* Grid toggle */}
-              <div className="hidden md:flex items-center gap-1 border border-border rounded-lg p-0.5">
+              <div className="hidden md:flex items-center gap-1 glass-card rounded-lg p-0.5">
                 <button
                   onClick={() => setGridCols(3)}
                   className={`p-1.5 rounded transition-colors ${gridCols === 3 ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
@@ -356,7 +356,7 @@ const Products = () => {
                     placeholder="Search frames..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full pl-9 pr-8 py-2.5 rounded-lg border border-border bg-card text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
+                    className="w-full pl-9 pr-8 py-2.5 rounded-lg glass-input text-foreground text-sm placeholder:text-muted-foreground focus:outline-none transition"
                   />
                   {search && (
                     <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -389,10 +389,10 @@ const Products = () => {
                     animate={{ x: 0 }}
                     exit={{ x: "-100%" }}
                     transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                    className="fixed left-0 top-0 bottom-0 w-80 max-w-[85vw] bg-background z-50 lg:hidden flex flex-col"
+                    className="fixed left-0 top-0 bottom-0 w-80 max-w-[85vw] glass-dark z-50 lg:hidden flex flex-col"
                   >
-                    <div className="flex items-center justify-between p-4 border-b border-border">
-                      <h2 className="font-display font-bold text-lg text-foreground">Filters</h2>
+                    <div className="flex items-center justify-between p-4 border-b border-border/30">
+                      <h2 className="font-display font-bold text-lg text-primary-foreground">Filters</h2>
                       <button onClick={() => setMobileFiltersOpen(false)}>
                         <X className="w-5 h-5 text-muted-foreground" />
                       </button>
@@ -407,7 +407,7 @@ const Products = () => {
                           placeholder="Search frames..."
                           value={search}
                           onChange={(e) => setSearch(e.target.value)}
-                          className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-border bg-card text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+                          className="w-full pl-9 pr-4 py-2.5 rounded-lg glass-input text-foreground text-sm placeholder:text-muted-foreground focus:outline-none"
                         />
                       </div>
                     </div>
@@ -417,13 +417,13 @@ const Products = () => {
                     </ScrollArea>
 
                     {/* Mobile sort */}
-                    <div className="p-4 border-t border-border space-y-3">
+                    <div className="p-4 border-t border-border/30 space-y-3">
                       <div>
                         <p className="text-xs text-muted-foreground font-medium mb-1.5">Sort By</p>
                         <select
                           value={sortBy}
                           onChange={(e) => setSortBy(e.target.value)}
-                          className="w-full text-sm font-medium text-foreground bg-card border border-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                          className="w-full text-sm font-medium text-foreground glass-input rounded-lg px-3 py-2 focus:outline-none"
                         >
                           {sortOptions.map((o) => (
                             <option key={o.value} value={o.value}>{o.label}</option>
@@ -476,11 +476,11 @@ const Products = () => {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20">
+                <div className="text-center py-20 glass-card rounded-2xl">
                   <p className="text-5xl mb-4">🔍</p>
                   <p className="font-display font-bold text-foreground text-xl mb-1">No frames found</p>
                   <p className="text-muted-foreground text-sm">Try adjusting your filters or search query</p>
-                  <button onClick={clearAllFilters} className="mt-4 px-6 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors">
+                  <button onClick={clearAllFilters} className="mt-4 px-6 py-2 rounded-lg gradient-bg text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity">
                     Clear All Filters
                   </button>
                 </div>
@@ -497,7 +497,7 @@ const Products = () => {
 
 // ── Active filter chip ──
 const FilterChip = ({ label, onRemove }: { label: string; onRemove: () => void }) => (
-  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
+  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-badge text-primary text-xs font-medium">
     {label}
     <button onClick={onRemove} className="hover:text-primary/70">
       <X className="w-3 h-3" />
