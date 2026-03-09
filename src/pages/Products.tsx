@@ -497,7 +497,7 @@ const Products = () => {
 
 // ── Active filter chip ──
 const FilterChip = ({ label, onRemove }: { label: string; onRemove: () => void }) => (
-  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
+  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-badge text-primary text-xs font-medium">
     {label}
     <button onClick={onRemove} className="hover:text-primary/70">
       <X className="w-3 h-3" />
