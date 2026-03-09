@@ -324,6 +324,9 @@ const VirtualTryOn = () => {
       ctx.translate(centerX, verticalCenter);
       ctx.rotate(angle);
 
+      // Mirror horizontally to match selfie camera flip
+      ctx.scale(-1, 1);
+
       if (Math.abs(zDiff) > 0.01) {
         ctx.transform(1, 0, zDiff * 0.12, 1, 0, 0);
       }
