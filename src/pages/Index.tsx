@@ -236,7 +236,7 @@ const Index = () => {
                 <Link key={cat.id} to={cat.link} className="flex flex-col items-center gap-2 min-w-[80px] group">
                   <motion.div
                     whileHover={{ scale: 1.1 }}
-                    className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-muted flex items-center justify-center text-2xl md:text-3xl group-hover:bg-primary/10 transition-colors"
+                    className="w-16 h-16 md:w-20 md:h-20 rounded-full glass-card flex items-center justify-center text-2xl md:text-3xl group-hover:border-primary/30 transition-all"
                   >
                     {cat.icon}
                   </motion.div>
