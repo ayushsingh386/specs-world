@@ -389,7 +389,7 @@ const Products = () => {
                     animate={{ x: 0 }}
                     exit={{ x: "-100%" }}
                     transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                    className="fixed left-0 top-0 bottom-0 w-80 max-w-[85vw] bg-background z-50 lg:hidden flex flex-col"
+                    className="fixed left-0 top-0 bottom-0 w-80 max-w-[85vw] glass-dark z-50 lg:hidden flex flex-col"
                   >
                     <div className="flex items-center justify-between p-4 border-b border-border">
                       <h2 className="font-display font-bold text-lg text-foreground">Filters</h2>
