@@ -64,7 +64,7 @@ const Admin = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="pt-20">
+      <div className="pt-24">
         <div className="bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10 border-b border-border/50">
           <div className="container mx-auto px-4 py-6">
             <h1 className="font-display text-2xl font-bold text-foreground">Admin Panel</h1>

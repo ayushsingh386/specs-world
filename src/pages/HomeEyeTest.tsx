@@ -119,7 +119,7 @@ export default function HomeEyeTest() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-background pt-20">
+      <main className="min-h-screen bg-background pt-24">
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div className="container mx-auto px-4 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
