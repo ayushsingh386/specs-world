@@ -202,7 +202,7 @@ const Products = () => {
   const filterContent = (
     <div className="space-y-0">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-border/60">
+      <div className="flex items-center justify-between pb-3 border-b border-border/30">
         <h3 className="font-display font-bold text-foreground text-base">
           Filters
           {activeFilterCount > 0 && (
