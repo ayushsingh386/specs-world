@@ -272,7 +272,7 @@ const Products = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <div className="pt-20">
+      <div className="pt-24">
         {/* ── Breadcrumb bar ── */}
         <div className="glass-card rounded-xl border-border/30">
           <div className="container mx-auto px-4 py-3">
@@ -283,7 +283,7 @@ const Products = () => {
         </div>
 
         {/* ── Sort & toolbar bar ── */}
-        <div className="sticky top-20 z-30 glass-card rounded-none border-x-0 border-t-0">
+        <div className="sticky top-24 z-30 glass-card rounded-none border-x-0 border-t-0">
           <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <h1 className="font-display text-lg md:text-xl font-bold text-foreground">
@@ -347,7 +347,7 @@ const Products = () => {
           <div className="flex gap-6">
             {/* ── Desktop Sidebar ── */}
             <aside className="hidden lg:block w-64 flex-shrink-0">
-              <div className="sticky top-36">
+              <div className="sticky top-40">
                 {/* Search */}
                 <div className="relative mb-4">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />

@@ -224,7 +224,7 @@ const Index = () => {
       <div className="min-h-screen bg-background overflow-x-hidden">
         <Navbar />
 
-        <div className="pt-16">
+        <div className="pt-24">
           <HeroCarousel />
         </div>
 

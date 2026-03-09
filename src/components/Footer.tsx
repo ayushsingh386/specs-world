@@ -1,5 +1,37 @@
 import { Link } from "react-router-dom";
 
+const footerLinks = {
+  shop: [
+    { to: "/products", label: "Eyeglasses" },
+    { to: "/products?category=sunglasses", label: "Sunglasses" },
+    { to: "/products?category=computer", label: "Computer Glasses" },
+    { to: "/products?category=kids", label: "Kids" },
+  ],
+  account: [
+    { to: "/cart", label: "Cart" },
+    { to: "/wishlist", label: "Wishlist" },
+    { to: "/products", label: "Browse All" },
+  ],
+  company: [
+    { to: "/about", label: "About Us" },
+    { to: "/contact", label: "Contact Us" },
+    { to: "/faq", label: "FAQ" },
+    { to: "/home-eye-test", label: "Eye Care" },
+    { to: "/store-locator", label: "Store Locator" },
+  ],
+};
+
+const FooterLink = ({ to, label }: { to: string; label: string }) => (
+  <li>
+    <Link
+      to={to}
+      className="text-sm text-primary-foreground/50 hover:text-primary-foreground px-2 py-1 -mx-2 rounded-lg hover:bg-primary-foreground/5 hover:backdrop-blur-sm transition-all duration-300"
+    >
+      {label}
+    </Link>
+  </li>
+);
+
 const Footer = () => {
   return (
     <footer className="footer-gradient mt-20">
@@ -12,38 +44,47 @@ const Footer = () => {
               </div>
               <span className="font-display font-bold text-xl text-primary-foreground">VisionX</span>
             </div>
-            <p className="text-primary-foreground/50 text-sm leading-relaxed">
+            <p className="text-primary-foreground/50 text-sm leading-relaxed mb-6">
               Premium eyewear for every occasion. See the world in style.
             </p>
+            {/* Social icons */}
+            <div className="flex items-center gap-2">
+              {["𝕏", "f", "in", "▶"].map((icon, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center text-primary-foreground/50 text-sm font-bold glass-badge hover:text-primary-foreground hover:border-primary-foreground/20 transition-all duration-300"
+                >
+                  {icon}
+                </a>
+              ))}
+            </div>
           </div>
 
           <div>
             <h4 className="font-display font-semibold text-primary-foreground mb-4">Shop</h4>
-            <ul className="space-y-2">
-              <li><Link to="/products" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Eyeglasses</Link></li>
-              <li><Link to="/products?category=sunglasses" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Sunglasses</Link></li>
-              <li><Link to="/products?category=computer" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Computer Glasses</Link></li>
-              <li><Link to="/products?category=kids" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Kids</Link></li>
+            <ul className="space-y-1">
+              {footerLinks.shop.map((link) => (
+                <FooterLink key={link.to} {...link} />
+              ))}
             </ul>
           </div>
 
           <div>
             <h4 className="font-display font-semibold text-primary-foreground mb-4">Account</h4>
-            <ul className="space-y-2">
-              <li><Link to="/cart" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Cart</Link></li>
-              <li><Link to="/wishlist" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Wishlist</Link></li>
-              <li><Link to="/products" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Browse All</Link></li>
+            <ul className="space-y-1">
+              {footerLinks.account.map((link) => (
+                <FooterLink key={link.to} {...link} />
+              ))}
             </ul>
           </div>
 
           <div>
             <h4 className="font-display font-semibold text-primary-foreground mb-4">Company</h4>
-            <ul className="space-y-2">
-              <li><Link to="/about" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">About Us</Link></li>
-              <li><Link to="/contact" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Contact Us</Link></li>
-              <li><Link to="/faq" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">FAQ</Link></li>
-              <li><Link to="/home-eye-test" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Eye Care</Link></li>
-              <li><Link to="/store-locator" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Store Locator</Link></li>
+            <ul className="space-y-1">
+              {footerLinks.company.map((link) => (
+                <FooterLink key={link.to} {...link} />
+              ))}
             </ul>
           </div>
         </div>

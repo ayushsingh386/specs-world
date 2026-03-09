@@ -95,7 +95,7 @@ export default function HomeEyeTest() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen flex items-center justify-center bg-background pt-20 pb-12">
+        <div className="min-h-screen flex items-center justify-center bg-background pt-24 pb-12">
           <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-center max-w-md mx-auto px-6">
             <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-10 h-10 text-primary" />
@@ -119,7 +119,7 @@ export default function HomeEyeTest() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-background pt-20">
+      <main className="min-h-screen bg-background pt-24">
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div className="container mx-auto px-4 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
